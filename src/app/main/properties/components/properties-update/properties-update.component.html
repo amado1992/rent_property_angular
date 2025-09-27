@@ -1,0 +1,732 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <img class="icon_svg" src="assets/images/icons/system/menu/icon_propiedades.svg">
+                            <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Editar propiedad</h5>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form [formGroup]="_updatePropertyForm" (ngSubmit)="onUpdate()">
+                            <div class="row">
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="name">Nombre</label>
+                                    <input type="text" class="form-control" id="name"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.name.errors }"
+                                        formControlName="name" placeholder="Nombre" />
+                                    <div *ngIf="_submitted && controls.name.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.name.errors.required">
+                                            Nombre
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                    <label for="property_number">Número de propiedad</label>
+                                    <input type="text" class="form-control" id="property_number"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.property_number.errors }"
+                                        formControlName="property_number" placeholder="Número de propiedad" />
+                                    <div *ngIf="_submitted && controls.property_number.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.property_number.errors.required">
+                                            Número de propiedad es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="address">Ubicación</label>
+                                    <textarea name="address" class="form-control" formControlName="address"
+                                        placeholder="Ubicación">
+                                    </textarea>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="proprietors_id">Propietarios</label>
+                                    <ng-select [multiple]="true" id="proprietors_id" class="form-control-select"
+                                        formControlName="proprietors_id"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.proprietors_id.errors }"
+                                        (search)="getAllProprietorsBySearch($event)" [readonly]="false">
+                                        <ng-option value="" disabled selected>Propietarios</ng-option>
+                                        <ng-option *ngFor="let item of proprietors" [value]="item.id">
+                                            {{ item.reason_social }}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.proprietors_id.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.proprietors_id.errors.required">
+                                            Propietarios es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="types_properties_id">Tipo de propiedad</label>
+                                    <ng-select id="types_properties_id" class="form-control-select"
+                                        formControlName="types_properties_id"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.types_properties_id.errors }"
+                                        (search)="getAllTypesPropertyBySearch($event)" [readonly]="false">
+                                        <ng-option value="" disabled selected>Tipo de propiedad</ng-option>
+                                        <ng-option *ngFor="let item of typesProperty" [value]="item.id">
+                                            {{item.name}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.types_properties_id.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="controls.types_properties_id.errors.required">
+                                            Tipo de propiedad es requerida
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="maintenance_price">Precio de mantenimiento</label>
+                                    <ng-select id="maintenance_price" class="form-control-select"
+                                        formControlName="maintenance_price"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.maintenance_price.errors }">
+                                        <ng-option value="" disabled selected>Precio de mantenimiento</ng-option>
+                                        <ng-option *ngFor="let item of maintenancePrice" [value]="item.id">
+                                            {{item.name}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.maintenance_price.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="controls.maintenance_price.errors.required">
+                                            El Precio de mantenimiento es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="rental_price">Precio de renta</label>
+                                    <input type="number" class="form-control" id="rental_price"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.rental_price.errors }"
+                                        formControlName="rental_price" placeholder="Precio de renta" />
+                                    <div *ngIf="_submitted && controls.rental_price.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.rental_price.errors.required">
+                                            Precio de renta es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="total_surface">Metros cuadrados total</label>
+                                    <input type="number" class="form-control" id="total_surface"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.total_surface.errors }"
+                                        formControlName="total_surface" placeholder="Metros cuadrados total" />
+                                    <div *ngIf="_submitted && controls.total_surface.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.total_surface.errors.required">
+                                            Metros cuadrados total es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="covered_surface">Metros cuadrados cubierto</label>
+                                    <input [attr.min]="0" type="number" class="form-control" id="covered_surface"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.covered_surface.errors }"
+                                        formControlName="covered_surface" placeholder="Metros cuadrados cubierto" />
+                                    <div *ngIf="_submitted && controls.covered_surface.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.covered_surface.errors.required">
+                                            Metros cuadrados cubierto es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="parking">Estacionamientos</label>
+                                    <input type="number" class="form-control" id="parking"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.parking.errors }"
+                                        formControlName="parking" placeholder="Estacionamientos" />
+                                    <div *ngIf="_submitted && controls.parking.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.parking.errors.required">
+                                            Estacionamientos es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                    <label for="number_parking_spaces">Número de estacionamiento</label>
+                                    <textarea name="number_parking_spaces" class="form-control"
+                                        formControlName="number_parking_spaces" placeholder="Número de estacionamiento"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.number_parking_spaces.errors }">
+                                                </textarea>
+                                    <div *ngIf="_submitted && controls.number_parking_spaces.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="controls.number_parking_spaces.required">
+                                            Número de estacionamiento es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                    <label for="basement_assigned_parking">Sótano asignado del estacionamiento</label>
+                                    <textarea name="basement_assigned_parking" class="form-control"
+                                        formControlName="basement_assigned_parking"
+                                        placeholder="Sótano asignado del estacionamiento"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.basement_assigned_parking.errors }">
+                                                </textarea>
+                                    <div *ngIf="_submitted && controls.basement_assigned_parking.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="controls.basement_assigned_parking.required">
+                                            Sótano asignado del estacionamiento es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="terrace">Terraza</label>
+                                    <input type="number" class="form-control" id="terrace"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.terrace.errors }"
+                                        formControlName="terrace" placeholder="Terraza" />
+                                    <div *ngIf="_submitted && controls.terrace.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.terrace.errors.required">
+                                            Terraza es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="bedroom">Recámaras</label>
+                                    <input type="number" class="form-control" id="bedroom"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.bedroom.errors }"
+                                        formControlName="bedroom" placeholder="Recámaras" />
+                                    <div *ngIf="_submitted && controls.bedroom.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.bedroom.errors.required">
+                                            Recámaras es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="description_bedroom">Descripción de recámaras</label>
+                                    <input type="number" class="form-control" id="description_bedroom"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.description_bedroom.errors }"
+                                        formControlName="description_bedroom" placeholder="Descripción de recámaras" />
+                                    <div *ngIf="_submitted && controls.description_bedroom.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="controls.description_bedroom.errors.required">
+                                            Descripción de recámaras es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="half_bathroom">Medios baños</label>
+                                    <input type="number" class="form-control" id="half_bathroom"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.half_bathroom.errors }"
+                                        formControlName="half_bathroom" placeholder="Medios baños" />
+                                    <div *ngIf="_submitted && controls.half_bathroom.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.half_bathroom.errors.required">
+                                            Medios baños es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="bathroom">Baños</label>
+                                    <input type="number" class="form-control" id="bathroom"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.bathroom.errors }"
+                                        formControlName="bathroom" placeholder="Baños" />
+                                    <div *ngIf="_submitted && controls.bathroom.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.bathroom.errors.required">
+                                            Baños es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="years_seniority">Años de antigüedad</label>
+                                    <input type="number" class="form-control" id="years_seniority"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.years_seniority.errors }"
+                                        formControlName="years_seniority" placeholder="Años de antigüedad" />
+                                    <div *ngIf="_submitted && controls.years_seniority.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.years_seniority.errors.required">
+                                            Años de antigüedad es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="furnished">Amueblado</label>
+                                    <ng-select id="furnished" class="form-control-select" formControlName="furnished"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.furnished.errors }"
+                                        placeholder="Amueblado">
+                                        <ng-option *ngFor="let item of yesOrNot" [value]="item.id">
+                                            {{ item.name }}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.furnished.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.furnished.errors.required">
+                                            Amueblado es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="includes_internet">Internet</label>
+                                    <ng-select id="includes_internet" class="form-control-select"
+                                        formControlName="includes_internet"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.includes_internet.errors }"
+                                        placeholder="Internet">
+                                        <ng-option *ngFor="let item of yesOrNot" [value]="item.id">
+                                            {{ item.name }}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.includes_internet.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="controls.includes_internet.errors.required">
+                                            Internet es requerido
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 form-group">
+                                    <label for="description">Descripción</label>
+                                    <angular-editor [(ngModel)]="htmlContent" [ngModelOptions]="{standalone: true}"
+                                        [config]="config"></angular-editor>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="mb-1 font-medium-5 border-bottom" style="color: #7a7b7d !important;">
+                                        Dirección Propiedad</h6>
+                                </div>
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="street">Calle</label>
+                                    <input type="text" class="form-control" id="street"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.street.errors }"
+                                        formControlName="street" placeholder="Calle" />
+                                    <div *ngIf="_submitted && controls.street.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.street.errors.required"> Calle es requerida</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="exterior_number">Nro Exterior</label>
+                                    <input type="text" class="form-control" id="exterior_number"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.exterior_number.errors }"
+                                        formControlName="exterior_number" placeholder="Nro Exterior" />
+                                    <div *ngIf="_submitted && controls.exterior_number.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.exterior_number.errors.required"> Nro Exterior es requerido
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="interior_number">Nro Interior</label>
+                                    <input type="text" class="form-control" id="interior_number"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.interior_number.errors }"
+                                        formControlName="interior_number" placeholder="Nro Interior" />
+                                    <div *ngIf="_submitted && controls.interior_number.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.interior_number.errors.required"> Nro Interior es requerido
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="postal_code">Código Postal</label>
+                                    <input type="text" class="form-control" id="postal_code" mask="00000"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.postal_code.errors }"
+                                        formControlName="postal_code" placeholder="Código Postal"
+                                        (ngModelChange)="onChangePostalCode($event)" />
+                                    <div *ngIf="_submitted && controls.postal_code.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.postal_code.errors.required"> Código Postal es requerido
+                                        </div>
+                                        <div *ngIf="controls.postal_code.errors.mask"> El formato del código postal no
+                                            es válido</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="cologne">Colonia</label>
+                                    <ng-select id="cologne" class="form-control-select" formControlName="cologne"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.cologne.errors }">
+                                        <ng-option value="" disabled selected>Colonia</ng-option>
+                                        <ng-option *ngFor="let item of _colognes"
+                                            [value]="item.id">{{item.name}}</ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.cologne.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.cologne.errors.required">Colonia es requerida</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="location">Localidad</label>
+                                    <ng-select id="location" class="form-control-select" formControlName="location"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.location.errors }">
+                                        <ng-option value="" disabled selected>Localidad</ng-option>
+                                        <ng-option *ngFor="let item of _locations"
+                                            [value]="item.id">{{item.name}}</ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.location.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.location.errors.required">Localidad es requerida</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="municipality">Municipio</label>
+                                    <ng-select id="municipality" class="form-control-select"
+                                        formControlName="municipality"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.municipality.errors }">
+                                        <ng-option value="" disabled selected>Municipio</ng-option>
+                                        <ng-option *ngFor="let item of _municipalities"
+                                            [value]="item.id">{{item.name}}</ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.municipality.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.municipality.errors.required"> Municipio es requerido</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="state_country">Estado</label>
+                                    <ng-select id="state_country" class="form-control-select"
+                                        formControlName="state_country"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.state_country.errors }">
+                                        <ng-option value="" disabled selected>Estado</ng-option>
+                                        <ng-option *ngFor="let item of _states_countries"
+                                            [value]="item.id">{{item.name}}</ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.state_country.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.state_country.errors.required">Estado es requerido</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="country">País</label>
+                                    <ng-select id="country" class="form-control-select" formControlName="country"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.country.errors }"
+                                        (ngModelChange)="onChangeCountry($event)">
+                                        <ng-option value="" disabled selected>País</ng-option>
+                                        <ng-option *ngFor="let item of _countries"
+                                            [value]="item.id">{{item.name}}</ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.country.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.country.errors.required">País es requerido</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <h6 class="mb-1 font-medium-5 border-bottom text-primary"
+                                        style="color: #7a7b7d !important;">Otros</h6>
+                                </div>
+                                <div class="col-2 form-group">
+                                    <fieldset>
+                                        <div>
+                                            <input class="custom-input" type="checkbox" id="elevators" name="elevators"
+                                                formControlName="elevators" />
+                                            <label for="coding">Elevador</label>
+                                        </div>
+                                        <div>
+                                            <input class="custom-input" type="checkbox" id="integral_kitchen"
+                                                name="integral_kitchen" formControlName="integral_kitchen" />
+                                            <label for="integral_kitchen">Cocina integral</label>
+                                        </div>
+                                        <div>
+                                            <input class="custom-input" type="checkbox" id="security" name="security"
+                                                formControlName="security" />
+                                            <label for="security">Seguridad</label>
+                                        </div>
+
+                                        <div>
+                                            <input class="custom-input" type="checkbox" id="swimming_pool"
+                                                name="swimming_pool" formControlName="swimming_pool" />
+                                            <label for="swimming_pool">Piscina</label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <div class="col-2 form-group">
+                                    <fieldset>
+                                        <div>
+                                            <input class="custom-input" type="checkbox" id="playground_area"
+                                                name="playground_area" formControlName="playground_area" />
+                                            <label for="playground_area">Área de juegos</label>
+                                        </div>
+
+                                        <div>
+                                            <input class="custom-input" type="checkbox" id="gym" name="gym"
+                                                formControlName="gym" />
+                                            <label for="gym">Gimnasio</label>
+                                        </div>
+
+                                        <div>
+                                            <input class="custom-input" type="checkbox" id="party_room"
+                                                name="party_room" formControlName="party_room" />
+                                            <label for="party_room">Sala de fiestas</label>
+                                        </div>
+
+                                        <div>
+                                            <input class="custom-input" type="checkbox" id="multi_purpose_room"
+                                                name="multi_purpose_room" formControlName="multi_purpose_room" />
+                                            <label for="multi_purpose_room">Sala de uso múltiple</label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <div class="col-2 form-group">
+                                    <fieldset>
+                                        <div>
+                                            <input class="custom-input" type="checkbox" id="no_pets" name="no_pets"
+                                                formControlName="no_pets" />
+                                            <label for="no_pets">Mascotas</label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12 mt-1">
+                                    <div class="d-flex justify-content-start align-items-center">
+                                        <img class="icon_svg" src="assets/images/icons/system/menu/icon_phone.svg">
+                                        <h6 class="mb-0 font-medium-5 border-bottom" style="color: #7a7b7d !important;">
+                                            Contacto</h6>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="name_administration_contact">Nombre administración</label>
+                                    <input type="text" class="form-control" id="name_administration_contact"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.name_administration_contact.errors }"
+                                        formControlName="name_administration_contact"
+                                        placeholder="Nombre administración" />
+                                    <div *ngIf="_submitted && controls.name_administration_contact.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="controls.name_administration_contact.errors.required">
+                                            Nombre administración es requerido</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="email_administration_contact">Correo electrónico administración</label>
+                                    <input type="text" class="form-control" id="email_administration_contact"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.email_administration_contact.errors }"
+                                        formControlName="email_administration_contact"
+                                        placeholder="Correo electrónico administración" />
+                                    <div *ngIf="_submitted && controls.email_administration_contact.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="controls.email_administration_contact.errors.required">
+                                            Correo electrónico administración es requerido
+                                        </div>
+                                        <div *ngIf="controls.email_administration_contact.errors.email">
+                                            Correo electrónico administración debe ser una dirección de correo
+                                            electrónico válida
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="phone_administration_contact">Teléfono administración</label>
+                                    <div class="input-group input-group-merge"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.phone_administration_contact.errors }">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" id="area-contact-phone">
+                                                + {{_area}}
+                                            </span>
+                                        </div>
+                                        <input type="text" class="form-control" id="phone_administration_contact"
+                                            mask="00 0000 0000"
+                                            [ngClass]="{ 'is-invalid': _submitted && controls.phone_administration_contact.errors }"
+                                            formControlName="phone_administration_contact"
+                                            placeholder="Teléfono administración" />
+                                    </div>
+                                    <div *ngIf="_submitted && controls.phone_administration_contact.errors"
+                                        class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': _submitted && controls.phone_administration_contact.errors }">
+                                        <div *ngIf="controls.phone_administration_contact.errors.required">Teléfono
+                                            administración es
+                                            requerido</div>
+                                        <div *ngIf="controls.phone_administration_contact.errors.mask"> El formato del
+                                            teléfono administración no es válido</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="name_lobby_contact">Nombre lobby</label>
+                                    <input type="text" class="form-control" id="name_lobby_contact"
+                                        [ngClass]="{ 'is-invalid error': _submitted && controls.name_lobby_contact.errors }"
+                                        formControlName="name_lobby_contact" placeholder="Nombre lobby" />
+                                    <div *ngIf="_submitted && controls.name_lobby_contact.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="controls.name_lobby_contact.errors.required">Nombre lobby es
+                                            requerido</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 form-group">
+                                    <label for="phone_lobby_contact">Teléfono lobby</label>
+                                    <div class="input-group input-group-merge"
+                                        [ngClass]="{ 'is-invalid': _submitted && controls.phone_lobby_contact.errors }">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" id="area-contact-phone">
+                                                + {{_area}}
+                                            </span>
+                                        </div>
+                                        <input type="text" class="form-control" id="phone_lobby_contact"
+                                            mask="00 0000 0000"
+                                            [ngClass]="{ 'is-invalid': _submitted && controls.phone_lobby_contact.errors }"
+                                            formControlName="phone_lobby_contact" placeholder="Teléfono lobby" />
+                                    </div>
+                                    <div *ngIf="_submitted && controls.phone_lobby_contact.errors"
+                                        class="invalid-feedback"
+                                        [ngClass]="{ 'd-block': _submitted && controls.phone_lobby_contact.errors }">
+                                        <div *ngIf="controls.phone_lobby_contact.errors.required"> Teléfono es requerido
+                                        </div>
+                                        <div *ngIf="controls.phone_lobby_contact.errors.mask"> El formato del teléfono
+                                            lobby no es
+                                            válido</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <h6 class="mb-1 font-medium-5 border-bottom text-primary"
+                                        style="color: #7a7b7d !important;">Archivos</h6>
+                                </div>
+
+                                <div class="col-12 ml-1 mt-1 mb-1">
+                                    <a [href]="property.folder_path" target="_blank" class="folder-link"
+                                        title="Abrir carpeta contenedora">
+                                        <img width="28" height="28"
+                                            src="assets/images/icons/system/configuration/icon_folder.svg"
+                                            [alt]="'Folder'" />{{ property.folder_name }}
+                                    </a>
+                                </div>
+
+                                <!-- header media -->
+                                <div class="media ml-1">
+                                    <div *ngIf="anyFiles.length > 0; else defaultImage" class="gallery-container">
+                                        <div *ngFor="let item of anyFiles; index as i" class="file-container">
+                                            <!-- Documentos (PDF, DOC, DOCX) -->
+                                            <div *ngIf="isDocument(item.url_complete)" class="document-preview">
+                                                <div class="document-icon">
+                                                    <img *ngIf="isPdfFile(item.url_complete)" width="24" height="24"
+                                                        src="assets/images/icons/system/menu/icon_pdf.svg"
+                                                        [alt]="'Pdf ' + i" />
+
+                                                    <img *ngIf="isWordFile(item.url_complete)" width="24" height="24"
+                                                        src="assets/images/icons/system/configuration/icon_word.svg"
+                                                        [alt]="'Word ' + i" />
+                                                </div>
+                                                <div class="document-title">
+                                                    {{ item.name }}
+                                                </div>
+                                            </div>
+
+                                            <!-- Imágenes (JPEG, PNG, JPG) -->
+                                            <img *ngIf="isImage(item.url_complete)"
+                                                (click)="previewFile(item.url_complete)" class="rounded gallery-image"
+                                                [src]="item.url_complete" height="120" width="120"
+                                                [alt]="'Imagen ' + i" />
+
+                                            <!-- Videos (MP4, MOV) -->
+                                            <video *ngIf="isVideo(item.url_complete)" class="video-preview" height="120"
+                                                width="120" [controls]="controlsVideo" [autoplay]="autoplay"
+                                                [loop]="loop" [muted]="autoplay" playsinline preload="metadata">
+                                                <source [src]="item.url_complete" [type]="item.mime_type">
+                                                Tu navegador no soporta videos HTML5.
+                                            </video>
+
+                                            <!-- Iconos de Acción (comunes para todos los tipos) -->
+                                            <div class="icon-container">
+                                                <img class="download-icon"
+                                                    src="assets/images/icons/system/configuration/icon_download2.svg"
+                                                    (click)="downloadFile(item.url_complete, item.name)"
+                                                    [alt]="'Descargar ' + i" />
+
+                                                <img class="delete-icon"
+                                                    src="assets/images/icons/system/configuration/icon_remove.svg"
+                                                    (click)="deleteImage(i, $event)" [alt]="'Eliminar ' + i" />
+
+                                                <input *ngIf="isImage(item.url_complete)" type="checkbox"
+                                                    [checked]="item.post_image || false"
+                                                    (change)="setAsPostImage(i, $event)" class="post-image-checkbox"
+                                                    [title]="item.post_image ? 'Imagen principal' : 'Marcar como imagen principal'">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ng-template #defaultImage>
+                                        <img class="rounded mr-50"
+                                            src="assets/images/icons/system/configuration/icon_file.svg" height="76"
+                                            width="80" alt="Imagen" />
+                                    </ng-template>
+
+                                    <!-- upload and reset button -->
+                                    <div class="media-body mt-75 ml-1">
+                                        <button type="button" for="file-upload-button"
+                                            style="background:#7a1fa2 !important; border:#7a1fa2 !important;"
+                                            class="btn btn-sm btn-primary mb-75 mr-75"
+                                            (click)="activatingFile(fileInput)" rippleEffect>
+                                            Subir
+                                        </button>
+
+                                        <input #fileInput type="file" multiple name="file-upload" id="file-upload"
+                                            accept=".jpeg,.png,.jpg,.pdf,.doc,.docx,.mp4,.mov,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,video/mp4,video/quicktime"
+                                            hidden (change)="onSaveFileMultiple($event)" />
+
+                                        <button type="button" class="btn btn-sm btn-outline-secondary mb-75"
+                                            (click)="onResetFile()" rippleEffect>
+                                            Reiniciar
+                                        </button>
+                                        <p>Imágenes (JPEG, PNG, JPG), Documentos (PDF, DOC, DOCX) y Videos (MP4, MOV)
+                                            permitido. Tamaño máximo de {{ MAX_SIZE_MB }}MB. Cantidad máxima de {{
+                                            MAX_COUNT_FILE }}.</p>
+                                    </div>
+                                    <!--/ upload and reset button -->
+                                </div>
+                                <!--/ header media -->
+
+                                <div class="col-12 mt-3">
+                                    <div *ngIf="_progress > 0 && _progress < 100" class="progress-container">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span>Subiendo archivos...</span>
+                                            <span>{{_progress}}%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-striped progress-bar-animated"
+                                                role="progressbar" [style.width]="_progress+'%'"
+                                                [attr.aria-valuenow]="_progress" aria-valuemin="0" aria-valuemax="100">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="_progress === 100" class="alert alert-success mt-2">
+                                        <i [data-feather]="'check'"></i> ¡Subida completada con éxito!
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Preview Modal -->
+                            <div *ngIf="selectedFile" class="modal fade show d-block" tabindex="-1"
+                                style="background-color: rgba(0,0,0,0.5)">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Vista previa</h5>
+                                            <button type="button" class="close" aria-label="Close"
+                                                (click)="selectedFile = null">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <iframe [src]="selectedFile | safeUrl" width="100%" height="500px"
+                                                style="border: none;"></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="submit" class="btn btn-success" rippleEffect [disabled]="loadingSaving">
+                                    <span *ngIf="!loadingSaving">Guardar</span>
+                                    <span *ngIf="loadingSaving">
+                                        <span class="spinner-border spinner-border-sm" role="status"
+                                            aria-hidden="true"></span>
+                                        Guardando...
+                                    </span>
+                                </button>
+
+                                <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect>
+                                    Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

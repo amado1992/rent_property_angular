@@ -1,0 +1,47 @@
+<form [formGroup]="_paidForm" (ngSubmit)="onPaid()" xmlns="http://www.w3.org/1999/html">
+    <div class="modal-header bg-danger">
+        <img class="pr-1 icon_bill" src="assets/images/icons/system/menu/icon_bill.svg">
+        <h2 class="modal-title text-white" id="new-bill-modal">Datos del Pago</h2>
+        <button type="button" class="close" (click)="onClose()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body" tabindex="0" ngbAutofocus>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label for="bill">Cuenta</label>
+                <ng-select id="bill"
+                           class="form-control-select"
+                           formControlName="bill"
+                           [ngClass]="{ 'is-invalid error': _submitted && controls.bill.errors }">
+                    <ng-option value="" disabled selected>Cuenta</ng-option>
+                    <ng-option *ngFor="let item of _bills" [value]="item.id">
+                        {{ item.name_bank }} - {{ item.number }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.bill.errors" class="invalid-feedback">
+                    <div *ngIf="controls.bill.errors.required">
+                        Cuenta es requerida
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 form-group">
+                <label for="total_paid">Total a Pagar</label>
+                <input type="text"
+                       class="form-control"
+                       id="total_paid"
+                       [ngClass]="{ 'is-invalid': _submitted && controls.total_paid.errors }"
+                       formControlName="total_paid"
+                       placeholder="Total a Pagar"
+                       (blur)="onBlur($event)"/>
+                <div *ngIf="_submitted && controls.total_paid.errors" class="invalid-feedback">
+                    <div *ngIf="controls.total_paid.errors.required"> Total a Pagar es requerido</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success" rippleEffect> Guardar</button>
+        <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect> Cancelar</button>
+    </div>
+</form>

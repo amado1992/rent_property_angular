@@ -1,0 +1,229 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <div class="row">
+            <div class="col-12">
+                <h3>Anexos de empresa</h3>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+                        <li class="breadcrumb-item"><a routerLink="/company_annexes/index">Anexos de
+                                empresa</a></li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <section class="users-list-wrapper">
+            <div class="card">
+                <form [formGroup]="_filterForm" (ngSubmit)="onFilterAll()">
+                    <h5 class="card-header">
+                        <div class="d-flex align-items-center">Filtro de Búsqueda</div>
+                        <div class="d-flex align-items-center heading-elements">
+                            <a (click)="onCollapse()" data-action="collapse" tooltipClass="fadeInAnimation"
+                                placement="top" ngbTooltip="{{(_collapseStatus ? 'Mostrar' : 'Cerrar')}}"
+                                [ngClass]="{ rotate: _collapseStatus }" [attr.aria-expanded]="_collapseStatus">
+                                <i class="feather icon-chevron-up d-sm-block d-none font-medium-2 mr-1"></i>
+                            </a>
+                            <a (click)="onFilterAll()" tooltipClass="fadeInAnimation" placement="top"
+                                ngbTooltip="Filtrar">
+                                <i data-feather="search"
+                                    class="cursor-pointer d-sm-block d-none font-medium-2 mr-1"></i>
+                            </a>
+                            <a (click)="onClean()" tooltipClass="fadeInAnimation" placement="top" ngbTooltip="Limpiar">
+                                <i data-feather="droplet" class="cursor-pointer d-sm-block d-none font-medium-2"></i>
+                            </a>
+                            <a style="margin-left: 10px; margin-top: -2px;" (click)="onExportExcel()"
+                                tooltipClass="fadeInAnimation" placement="top" ngbTooltip="Anexos por empresa">
+                                <img height="24" width="24" src="assets/images/icons/system/menu/icon_excel.svg" />
+                            </a>
+                        </div>
+                    </h5>
+                    <div class="card-body" [ngbCollapse]="_collapseStatus">
+                        <div class="users-list-filter">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="row">
+                                        <div class="form-group">
+                                            <div class="input-group w-0 pl-1">
+                                                <input name="datepicker" class="form-control" ngbDatepicker
+                                                    #datepicker="ngbDatepicker" [autoClose]="'outside'"
+                                                    (dateSelect)="onDateSelection($event)" [displayMonths]="2"
+                                                    [dayTemplate]="rangeSelectionDP" outsideDays="hidden"
+                                                    [startDate]="fromDate!" />
+                                                <ng-template #rangeSelectionDP let-date let-focused="focused">
+                                                    <span class="custom-day" [class.focused]="focused"
+                                                        [class.range]="isRange(date)"
+                                                        [class.faded]="isHovered(date) || isInside(date)"
+                                                        (mouseenter)="hoveredDate = date"
+                                                        (mouseleave)="hoveredDate = null">
+                                                        {{ date.day }}
+                                                    </span>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="input-group">
+                                                <input #dpFromDate class="form-control" placeholder="Inicio"
+                                                    name="dpFromDate" [value]="formatter.format(fromDate)" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary feather icon-calendar"
+                                                        (click)="datepicker.toggle()" type="button" rippleEffect>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group ml-sm-2" style="margin-left: 13px !important;">
+                                            <div class="input-group">
+                                                <input #dpToDate class="form-control" placeholder="Fin" name="dpToDate"
+                                                    [value]="formatter.format(toDate)" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary feather icon-calendar"
+                                                        (click)="datepicker.toggle()" type="button" rippleEffect>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="hidden"></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="row">
+                    <div class="col-md-6 col-12">
+                        <div class="d-flex justify-content-between align-items-center m-1">
+                            <label class="d-flex align-items-center">Mostrar
+                                <select class="form-control mx-25" [(ngModel)]="_pageModel.limit"
+                                    (ngModelChange)="onChangeLimit($event)">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                entradas
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12 d-flex justify-content-start justify-content-md-end">
+                        <div class="d-flex align-items-center"
+                            [ngClass]="this._permissions_values.create ? 'ml-1 ml-md-0' : 'pr-1 pb-1 pb-md-0'">
+                            <form [formGroup]="_filterSearch">
+                                <input type="text" class="form-control ml-25" formControlName="search"
+                                    spellcheck="false" placeholder="Buscar" (keyup)="onSearchFilter()" />
+                            </form>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-end pr-1 pb-1 pb-md-0"
+                            *appPermission="_permissions.create">
+                            <button type="button" class="btn btn-primary ml-1" rippleEffect
+                                (click)="onModalNewAnnexOpen()" style="background:
+                                #7a1fa2 !important;border:#7a1fa2 !important;">
+                                <i data-feather="plus" class="d-sm-none d-inline-block mr-0 mr-sm-1"></i>
+                                <span class="d-none d-sm-inline-block">Nuevo anexo</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <ngx-datatable class="bootstrap core-bootstrap" [rows]="rows" [columnMode]="ColumnMode.force"
+                    [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [scrollbarH]="true"
+                    [externalPaging]="true" [externalSorting]="true" [loadingIndicator]="true"
+                    [count]="_pageModel.count" [offset]="_pageModel.offset" [limit]="_pageModel.limit"
+                    [sortType]="SortType.single" (page)="onPageCallback($event)" (sort)="onSortCallback($event)">
+
+                    <ngx-datatable-column name="Anexo" [width]="25" [sortable]="false">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row.contract?.folio }} {{ row.contract?.company.name }}
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Creado" [width]="25" [sortable]="false">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="d-flex align-items-center">
+                                {{ row.date_created | date: "MMM dd, yyyy" }}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Incio" [width]="25" [sortable]="false">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="d-flex align-items-center">
+                                {{ row.contract?.lease_start_date | date: "MMM dd, yyyy"}}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Fin" [width]="25" [sortable]="false">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="d-flex align-items-center">
+                                {{ row.contract?.lease_end_date | date: "MMM dd, yyyy" }}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Renta cliente" [width]="25" [sortable]="false">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <span style="font-weight: bold !important;"> {{ row.client_rental_price | currency }}
+                            </span>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Renta empresa" [width]="25" [sortable]="false">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <span style="font-weight: bold !important;"> {{ row.company_rental_price | currency }}
+                            </span>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Estado" [width]="25" [sortable]="false">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <div class="status-cell" [style.color]="statusConfig[row.status]?.color">
+
+                                <img [attr.width]="statusConfig[row.statusCompany?.key]?.width"
+                                    [attr.height]="statusConfig[row.statusCompany?.key]?.height"
+                                    *ngIf="row.statusCompany?.key == statusConfig[row.statusCompany?.key]?.id"
+                                    src="{{statusConfig[row.statusCompany?.key]?.icon}}">
+
+                                {{ statusConfig[row.statusCompany?.key]?.text || "" }}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ng-container *ngIf="this._permissions_values.update || this._permissions_values.destroy">
+                        <ngx-datatable-column name="Acciones" [width]="25" [sortable]="false">
+                            <ng-template ngx-datatable-cell-template let-row="row">
+                                <a (click)="onModalUpdateAnnexOpen($event, row)" class="text-primary"
+                                    tooltipClass="fadeInAnimation" placement="left-bottom" ngbTooltip="Editar"
+                                    *appPermission="_permissions.update" style="color: #000 !important;">
+                                    <span [data-feather]="'edit'" [size]="16" [class]="'mr-50'"></span>
+                                </a>
+                                <a (click)="paymentCompany(row)" class="text-primary" tooltipClass="fadeInAnimation"
+                                    placement="left-bottom" ngbTooltip="Facturas" *appPermission="_permissions.update"
+                                    style="color: #000 !important;">
+                                    <img height="24" width="24" src="assets/images/icons/system/menu/icon_money.svg">
+                                </a>
+                                <!--<a (click)="getAnnexPdf(row.id)" class="text-primary" style="color: #000 !important;"
+                                    tooltipClass="fadeInAnimation" placement="right-bottom"
+                                    ngbTooltip="Imprimir pago" *appPermission="_permissions.read">
+                                    <span [data-feather]="'printer'" [size]="16" [class]="'mr-50'"></span>
+                                </a>-->
+                                <a (click)="onDestroy(row)" class="text-danger" tooltipClass="fadeInAnimation"
+                                    placement="left-bottom" ngbTooltip="Eliminar" *appPermission="_permissions.destroy">
+                                    <span [data-feather]="'trash-2'" [size]="16" [class]="'mr-50'"></span>
+                                </a>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ng-container>
+                </ngx-datatable>
+            </div>
+        </section>
+        <!-- Product List End -->
+    </div>
+</div>

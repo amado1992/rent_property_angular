@@ -1,0 +1,211 @@
+<form [formGroup]="_addNewPaymentForm" (ngSubmit)="onCreate()" xmlns="http://www.w3.org/1999/html">
+    <div class="modal-header bg-primary" style="background: #642185 !important;">
+        <img class="icon_title_modal" src="assets/images/icons/system/menu/icon_pagos_white.svg">
+
+        <h2 class="modal-title text-white" id="new-payment-modal">Nueva factura</h2>
+        <button type="button" class="close" (click)="onClose()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body" tabindex="0" ngbAutofocus>
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="expiration_start_date">Incio de vencimiento</label>
+                <input type="date" class="form-control" id="expiration_start_date"
+                    formControlName="expiration_start_date"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.expiration_start_date.errors }"
+                    placeholder="Incio de vencimiento">
+                <div *ngIf="_submitted && controls.expiration_start_date.errors" class="invalid-feedback">
+                    <div *ngIf="controls.expiration_start_date.errors.required">
+                        Incio de vencimiento es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="expiration_end_date">Fin de vencimiento</label>
+                <input type="date" class="form-control" id="expiration_end_date" formControlName="expiration_end_date"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.expiration_end_date.errors }"
+                    placeholder="Fin de vencimiento">
+                <div *ngIf="_submitted && controls.expiration_end_date.errors" class="invalid-feedback">
+                    <div *ngIf="controls.expiration_end_date.errors.required">
+                        Fin de vencimiento es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="annexId == 0" class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="annexes_id">Anexo</label>
+                <ng-select placeholder="Anexo" id="annexes_id" class="form-control-select" formControlName="annexes_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.annexes_id.errors }"
+                    [loading]="_loadingAnnex" (search)="getAnnexesBySearch($event)" (change)="onChangeAnnex($event)"
+                    [readonly]="false">
+                    <ng-option *ngFor="let item of annexes" [value]="item.id">
+                        {{ item.contract?.folio }} - {{ item.contract?.company.name }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.annexes_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.annexes_id.errors.required">
+                        Anexo es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="annexId > 0" class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="annex_name"> Anexo <span *ngIf="_loadingAnnex">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    </span> </label>
+
+                <input disabled="true" type="text" class="form-control" id="annex_name" formControlName="annex_name">
+            </div>
+
+            <div *ngIf="!isProjection" class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="amount_money">Precio*</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">$</span>
+                    </div>
+                    <input [attr.min]="0.01" (change)="onChangeAmountMoney($event)" type="number" class="form-control"
+                        id="amount_money" [ngClass]="{ 'is-invalid': _submitted && controls.amount_money.errors }"
+                        formControlName="amount_money" placeholder="Precio" />
+                </div>
+                <div *ngIf="_submitted && controls.amount_money.errors" class="invalid-feedback">
+                    <div *ngIf="controls.amount_money.errors.required">
+                        Precio es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="isProjection" class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="projection_amount_money">Precio proyección</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">$</span>
+                    </div>
+                    <input [attr.min]="0.01" (change)="onChangeAmountMoney($event)" type="number" class="form-control"
+                        id="projection_amount_money"
+                        [ngClass]="{ 'is-invalid': _submitted && controls.projection_amount_money.errors }"
+                        formControlName="projection_amount_money" placeholder="Precio proyección" />
+                </div>
+                <div *ngIf="_submitted && controls.projection_amount_money.errors" class="invalid-feedback">
+                    <div *ngIf="controls.projection_amount_money.errors.required">
+                        Precio proyección es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="mode_id">Estado</label>
+                <ng-select (change)="onChangeStatus($event)" id="mode_id" class="form-control-select"
+                    formControlName="mode_id" [ngClass]="{ 'is-invalid error': _submitted && controls.mode_id.errors }"
+                    placeholder="Estado">
+                    <ng-option *ngFor="let item of status" [value]="item.id">
+                        {{ item.name }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.mode_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.mode_id.errors.required">
+                        Estado es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="paid_date">Fecha de pago</label>
+                <input type="date" class="form-control" id="paid_date" formControlName="paid_date"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.paid_date.errors }"
+                    placeholder="Fecha de pago">
+                <div *ngIf="_submitted && controls.paid_date.errors" class="invalid-feedback">
+                    <div *ngIf="controls.paid_date.errors.required">
+                        Fecha de pago es requerida
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="payment_term">Plazo de Pago</label>
+                <ng-select id="payment_term" class="form-control-select" formControlName="payment_term"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.payment_term.errors }"
+                    placeholder="Plazo de Pago">
+                    <ng-option [value]="30">Mensual</ng-option>
+                    <ng-option [value]="90">Trimestral</ng-option>
+                    <ng-option [value]="120">Cuatrimestral</ng-option>
+                    <ng-option [value]="180">Semestral</ng-option>
+                    <ng-option [value]="360">Anual</ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.payment_term.errors" class="invalid-feedback">
+                    <div *ngIf="controls.payment_term.errors.required">Plazo de Pago es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="payment_formats_id">Formato de pago</label>
+                <ng-select id="payment_formats_id" class="form-control-select" formControlName="payment_formats_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.payment_formats_id.errors }"
+                    placeholder="Formato de Pago">
+                    <ng-option *ngFor="let item of _payment_formats" [value]="item.id">
+                        {{ item.description }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.payment_formats_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.payment_formats_id.errors.required">
+                        Formato de pago es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="payment_invoice_number">Número de factura de pago</label>
+                <input type="text" class="form-control" id="payment_invoice_number"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.payment_invoice_number.errors }"
+                    formControlName="payment_invoice_number" placeholder="Número de factura de pago" />
+                <div *ngIf="_submitted && controls.payment_invoice_number.errors" class="invalid-feedback">
+                    <div *ngIf="controls.payment_invoice_number.errors.required">
+                        Número de factura de pago es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="branch_offices_id">Sucursal</label>
+                <ng-select placeholder="Sucursal" id="branch_offices_id" class="form-control-select"
+                    formControlName="branch_offices_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.branch_offices_id.errors }"
+                    [loading]="_loadingBranchOffices" (change)="onChangeBranchOffices($event)">
+                    <ng-option *ngFor="let item of _branchsOffices" [value]="item.id">
+                        {{ item.number + "-" + item.name }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.branch_offices_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.branch_offices_id.errors.required">
+                        Sucursal es requerida
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="observation">Observación</label>
+                <textarea name="observation" class="form-control" formControlName="observation"
+                    placeholder="Observación"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.observation.errors }">
+                </textarea>
+                <div *ngIf="_submitted && controls.observation.errors" class="invalid-feedback">
+                    <div *ngIf="controls.observation.required">
+                        Observación es requerida
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success" rippleEffect [disabled]="loadingSaving">
+            <span *ngIf="!loadingSaving">Guardar</span>
+            <span *ngIf="loadingSaving">
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                Guardando...
+            </span>
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect> Cancelar</button>
+    </div>
+</form>

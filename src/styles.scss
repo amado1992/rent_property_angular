@@ -1,0 +1,235 @@
+@import '@core/scss/core.scss';
+@import './assets/scss/styles';
+@import '@core/scss/angular/libs/select.component.scss';
+@import '@core/scss/angular/libs/toastr.component.scss';
+
+// Menu
+.main-menu.menu-light .navigation {
+  background: #fff;
+}
+
+.main-menu .main-menu-content {
+  background: #fff;
+}
+
+.main-menu.menu-light .navigation>li ul .active {
+  box-shadow: none;
+  border-radius: 4px;
+  z-index: 1;
+  background: #7a1fa2 !important;
+  color: #fff !important;
+  font-weight: bold !important;
+}
+
+.main-menu.menu-light .navigation>li.active>a {
+  box-shadow: none;
+  background: #7a1fa2 !important;
+  color: #fff !important;
+  font-weight: bold !important;
+  border-radius: 4px;
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#dashboard {
+  content: url("assets/images/icons/system/menu/icon_panel_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#propietor {
+  content: url("assets/images/icons/system/menu/icon_propietarios_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#propertie {
+  content: url("assets/images/icons/system/menu/icon_propiedades_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#unit {
+  content: url("assets/images/icons/system/menu/icon_propiedades_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#tenant {
+  content: url("assets/images/icons/system/menu/icon_inquilinos_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#lease {
+  content: url("assets/images/icons/system/menu/icon_arrendamientos_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#annex {
+  content: url("assets/images/icons/system/menu/icon_annex_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#utilitie {
+  content: url("assets/images/icons/system/menu/icon_utilidades_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#invoice {
+  content: url("assets/images/icons/system/menu/icon_facturas_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#payment {
+  content: url("assets/images/icons/system/menu/icon_pagos_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#eviction_notice {
+  content: url("assets/images/icons/system/menu/icon_avisodesalojo_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#notifications {
+  content: url("assets/images/icons/system/menu/icon_notificaciones_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.open>ul>li.active>a>li>img#branchOffices-index {
+  content: url("assets/images/icons/system/menu/icon_branch_office_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.open>ul>li.active>a>li>img#providers-index {
+  content: url("assets/images/icons/system/menu/icon_provider_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#user-index {
+  content: url("assets/images/icons/system/menu/icon_usuarios_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#role-index {
+  content: url("assets/images/icons/system/menu/icon_roles_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#configuration {
+  content: url("assets/images/icons/system/menu/icon_configuracion_white.svg");
+}
+
+/*Magno platform*/
+.main-menu.menu-light .navigation>li.active>a>li>img#order {
+  content: url("assets/images/icons/system/menu/icon_ordenes_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#expense {
+  content: url("assets/images/icons/system/menu/icon_facturas_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#client {
+  content: url("assets/images/icons/system/menu/icon_clientes_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#product {
+  content: url("assets/images/icons/system/menu/icon_product_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#branch {
+  content: url("assets/images/icons/system/menu/icon_sucursales_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#inventory {
+  content: url("assets/images/icons/system/menu/icon_inventories_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.active>a>li>img#providers-index {
+  content: url("assets/images/icons/system/menu/icon_provider_white2.svg");
+}
+
+/*Purchases*/
+.main-menu.menu-light .navigation>li.active>a>li>img#purchases {
+  content: url("assets/images/icons/system/menu/icon_purchase_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.open>ul>li.active>a>li>img#purchases-index {
+  content: url("assets/images/icons/system/menu/icon_purchase_white.svg");
+}
+
+.main-menu.menu-light .navigation>li.open>ul>li.active>a>li>img#receptions-index {
+  content: url("assets/images/icons/system/menu/icon_reception_white.svg");
+}
+/*End purchases*/
+
+.main-menu.menu-light .navigation>li.active>a>li>img#remissions-index {
+  content: url("assets/images/icons/system/menu/icon_remission_white.svg");
+}
+
+/*End Magno platform*/
+
+.main-menu.menu-light .navigation li a {
+  color: #7a7b7d;
+  font-weight: bold;
+}
+
+.main-menu.menu-light .navigation>li ul .active>a {
+  color: #fff;
+}
+
+.main-menu.menu-light .navigation>li.open:not(.menu-item-closing)>a,
+.main-menu.menu-light .navigation>li.sidebar-group-active>a {
+  color: #7a7b7d;
+  background: #fff;
+}
+
+.ico-r {
+  position: relative;
+  top: -0.5rem;
+  right: 0.25rem;
+}
+
+.nav-link.active span {
+  color: #fff;
+}
+
+.nav-link .change-color {
+  fill: #0065d7;
+}
+
+.nav-link.active .change-color {
+  fill: #fff;
+}
+
+.top-1 {
+  top: 1rem;
+}
+
+.top-2 {
+  top: 2rem;
+}
+
+.top-3 {
+  top: 3rem;
+}
+
+.bg-violet {
+  background-color: #887EF2 !important;
+}
+
+html body {
+  background-color: #eee;
+}
+
+.feather.close-menu {
+  color: #7a1fa2 !important;
+}
+
+.nav-tabs .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #7a1fa2 !important;
+  transition:
+    transform 0.3s;
+  transform: translate3d(0, 150%, 0);
+}
+
+.icon_svg {
+  height: 28px;
+}
+
+.icon_title_modal {
+  position: relative;
+  height: 32px;
+  margin-right: 10px;
+}
+
+a.custom-a {
+  color: #7a1fa2 !important;
+}
+
+a {
+  color: #7a7b7d !important;
+}

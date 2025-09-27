@@ -1,0 +1,270 @@
+<form [formGroup]="_addNewAnnexForm" (ngSubmit)="onCreate()" xmlns="http://www.w3.org/1999/html">
+    <div class="modal-header bg-primary" style="background: #642185 !important;">
+        <img class="icon_title_modal" src="assets/images/icons/system/menu/icon_annex_white.svg">
+        <h2 class="modal-title text-white" id="new-payment-modal">Nuevo anexo</h2>
+        <button type="button" class="close" (click)="onClose()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body" tabindex="0" ngbAutofocus>
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="contracts_id">Contrato</label>
+                <ng-select placeholder="Contrato" id="contracts_id" class="form-control-select"
+                    formControlName="contracts_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.contracts_id.errors }"
+                    (search)="getAllContractsBySearch($event)" (change)="onChangeContract($event)" [readonly]="false">
+                    <ng-option *ngFor="let item of contracts" [value]="item.id">
+                        {{ item.folio }} - {{ item.customer?.reason_social }} - {{ item.property?.name }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.contracts_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.contracts_id.errors.required">
+                        Contrato es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="status_company_id">Estado de la empresa</label>
+                <ng-select id="status_company_id" class="form-control-select" formControlName="status_company_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.status_company_id.errors }"
+                    placeholder="Estado de la empresa">
+                    <ng-option *ngFor="let item of statusCompany" [value]="item.id">
+                        {{ item.name }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.status_company_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.status_company_id.errors.required">
+                        Estado de la empresa es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="signed_seal">Sello y firmado</label>
+                <ng-select id="signed_seal" class="form-control-select" formControlName="signed_seal"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.signed_seal.errors }"
+                    placeholder="Sello y firmado">
+                    <ng-option *ngFor="let item of signedSeal" [value]="item.id">
+                        {{ item.name }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.signed_seal.errors" class="invalid-feedback">
+                    <div *ngIf="controls.signed_seal.errors.required">
+                        Sello y firmado es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="payment_comments">Comentarios del pago</label>
+                <textarea name="payment_comments" class="form-control" formControlName="payment_comments"
+                    placeholder="Comentarios del pago"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.payment_comments.errors }">
+                </textarea>
+                <div *ngIf="_submitted && controls.payment_comments.errors" class="invalid-feedback">
+                    <div *ngIf="controls.payment_comments.required">
+                        Comentarios del pago es requerido
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 mt-1">
+                <div class="d-flex justify-content-start align-items-center">
+                    <img class="icon_svg" src="assets/images/icons/system/menu/icon_arrendamientos.svg">
+                    <h6 class="mb-0 ml-1 font-medium-5 border-bottom" style="color: #7a7b7d !important;">
+                        Renta apartamento</h6>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="client_rental_price">Cliente</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">$</span>
+                    </div>
+                    <input [attr.min]="0.01" type="number" class="form-control" id="client_rental_price"
+                        [ngClass]="{ 'is-invalid': _submitted && controls.client_rental_price.errors }"
+                        formControlName="client_rental_price" placeholder="Cliente" />
+                </div>
+                <div *ngIf="_submitted && controls.client_rental_price.errors" class="invalid-feedback">
+                    <div *ngIf="controls.client_rental_price.errors.required">
+                        Cliente es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="company_rental_price">Empresa</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">$</span>
+                    </div>
+                    <input [attr.min]="0.01" type="number" class="form-control" id="company_rental_price"
+                        [ngClass]="{ 'is-invalid': _submitted && controls.company_rental_price.errors }"
+                        formControlName="company_rental_price" placeholder="Empresa" />
+                </div>
+                <div *ngIf="_submitted && controls.company_rental_price.errors" class="invalid-feedback">
+                    <div *ngIf="controls.company_rental_price.errors.required">
+                        Empresa es requerida
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 mt-1">
+                <div class="d-flex justify-content-start align-items-center">
+                    <img class="icon_svg" src="assets/images/icons/system/menu/icon_furniture.svg">
+                    <h6 class="mb-0 ml-1 font-medium-5 border-bottom" style="color: #7a7b7d !important;">
+                        Renta mueble</h6>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="client_furniture_rental_price">Cliente</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">$</span>
+                    </div>
+                    <input [attr.min]="0.01" type="number" class="form-control" id="client_furniture_rental_price"
+                        [ngClass]="{ 'is-invalid': _submitted && controls.client_furniture_rental_price.errors }"
+                        formControlName="client_furniture_rental_price" placeholder="Cliente" />
+                </div>
+                <div *ngIf="_submitted && controls.client_furniture_rental_price.errors" class="invalid-feedback">
+                    <div *ngIf="controls.client_furniture_rental_price.errors.required">
+                        Cliente es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="company_furniture_rental_price">Empresa</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">$</span>
+                    </div>
+                    <input [attr.min]="0.01" type="number" class="form-control" id="company_furniture_rental_price"
+                        [ngClass]="{ 'is-invalid': _submitted && controls.company_furniture_rental_price.errors }"
+                        formControlName="company_furniture_rental_price" placeholder="Empresa" />
+                </div>
+                <div *ngIf="_submitted && controls.company_furniture_rental_price.errors" class="invalid-feedback">
+                    <div *ngIf="controls.company_furniture_rental_price.errors.required">
+                        Empresa es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="furniture_companies_id">Empresa proveedora de muebles</label>
+                <ng-select id="furniture_companies_id" class="form-control-select"
+                    formControlName="furniture_companies_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.furniture_companies_id.errors }"
+                    placeholder="Empresa proveedora de muebles" [loading]="loadingProvider">
+                    <ng-option *ngFor="let item of providers" [value]="item.id">
+                        {{ item.reason_social }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.furniture_companies_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.furniture_companies_id.errors.required">
+                        Empresa proveedora de muebles es requerido
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 mt-1">
+                <div class="d-flex justify-content-start align-items-center">
+                    <img class="icon_svg" src="assets/images/icons/system/menu/icon_internet.svg">
+                    <h6 class="mb-0 ml-1 font-medium-5 border-bottom" style="color: #7a7b7d !important;">
+                        Renta internet</h6>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="client_internet_rental_price">Cliente</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">$</span>
+                    </div>
+                    <input [attr.min]="0.01" type="number" class="form-control" id="client_internet_rental_price"
+                        [ngClass]="{ 'is-invalid': _submitted && controls.client_internet_rental_price.errors }"
+                        formControlName="client_internet_rental_price" placeholder="Cliente" />
+                </div>
+                <div *ngIf="_submitted && controls.client_internet_rental_price.errors" class="invalid-feedback">
+                    <div *ngIf="controls.client_internet_rental_price.errors.required">
+                        Cliente es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="internet_companies_id">Empresa proveedora de internet</label>
+                <ng-select id="internet_companies_id" class="form-control-select"
+                    formControlName="internet_companies_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.internet_companies_id.errors }"
+                    placeholder="Empresa proveedora de internet" [loading]="loadingProvider">
+                    <ng-option *ngFor="let item of providers" [value]="item.id">
+                        {{ item.reason_social }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.internet_companies_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.internet_companies_id.errors.required">
+                        Empresa proveedora de internet es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="person_contracting_internet">Nombre completo</label>
+                <input type="text" class="form-control" id="person_contracting_internet"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.person_contracting_internet.errors }"
+                    formControlName="person_contracting_internet" placeholder="Nombre" />
+                <div *ngIf="_submitted && controls.person_contracting_internet.errors" class="invalid-feedback">
+                    <div *ngIf="controls.person_contracting_internet.errors.required">
+                        Nombre completo es requerido.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="internet_service_account">Número de cuenta</label>
+                <input type="text" class="form-control" id="internet_service_account"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.internet_service_account.errors }"
+                    formControlName="internet_service_account" placeholder="Número de cuenta" />
+                <div *ngIf="_submitted && controls.internet_service_account.errors" class="invalid-feedback">
+                    <div *ngIf="controls.internet_service_account.errors.required">
+                        Número de cuenta es requerido.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="internet_service_comments">Comentarios</label>
+                <textarea name="internet_service_comments" class="form-control"
+                    formControlName="internet_service_comments" placeholder="Comentarios"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.internet_service_comments.errors }">
+                </textarea>
+                <div *ngIf="_submitted && controls.internet_service_comments.errors" class="invalid-feedback">
+                    <div *ngIf="controls.internet_service_comments.required">
+                        Comentarios es requerido
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success" rippleEffect [disabled]="loadingSaving">
+            <span *ngIf="!loadingSaving">Guardar</span>
+            <span *ngIf="loadingSaving">
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                Guardando...
+            </span>
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect> Cancelar</button>
+    </div>
+</form>

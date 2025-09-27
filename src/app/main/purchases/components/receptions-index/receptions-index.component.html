@@ -1,0 +1,218 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <!-- Reception List Start -->
+        <section class="users-list-wrapper">
+            <!-- Receptions Filter Start -->
+            <div class="card">
+                <form [formGroup]="_filterForm" (ngSubmit)="onFilterAll()">
+                    <h5 class="card-header">
+                        <div class="d-flex align-items-center">Filtro de Búsqueda</div>
+                        <div class="d-flex align-items-center heading-elements">
+                            <a (click)="onCollapse()"
+                               data-action="collapse"
+                               tooltipClass="fadeInAnimation"
+                               placement="top"
+                               ngbTooltip="{{(_collapseStatus ? 'Mostrar' : 'Cerrar')}}"
+                               [ngClass]="{ rotate: _collapseStatus }"
+                               [attr.aria-expanded]="_collapseStatus">
+                                <i class="feather icon-chevron-up d-sm-block d-none font-medium-2 mr-1"></i>
+                            </a>
+                            <a (click)="onFilterAll()"
+                               tooltipClass="fadeInAnimation"
+                               placement="top"
+                               ngbTooltip="Filtrar">
+                                <i data-feather="search"
+                                   class="cursor-pointer d-sm-block d-none font-medium-2 mr-1"></i>
+                            </a>
+                            <a (click)="onClean()"
+                               tooltipClass="fadeInAnimation"
+                               placement="top"
+                               ngbTooltip="Limpiar">
+                                <i data-feather="droplet"
+                                   class="cursor-pointer d-sm-block d-none font-medium-2"></i>
+                            </a>
+                        </div>
+                    </h5>
+                    <div class="card-body" [ngbCollapse]="_collapseStatus">
+                        <div class="users-list-filter">
+                            <div class="row">
+                                <div class="col-12 col-md-3">
+                                    <fieldset class="form-group">
+                                        <input type="text"
+                                               class="form-control"
+                                               id="number"
+                                               formControlName="number"
+                                               placeholder="Número"/>
+                                    </fieldset>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <fieldset class="form-group">
+                                        <input type="text"
+                                               class="form-control"
+                                               id="document_number"
+                                               formControlName="document_number"
+                                               placeholder="No Documento"/>
+                                    </fieldset>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <fieldset class="form-group">
+                                        <ng-select id="delivery_method"
+                                                   formControlName="delivery_method">
+                                            <ng-option value="" disabled selected>Método de Entrega</ng-option>
+                                            <ng-option *ngFor="let item of _delivery_methods"
+                                                       [value]="item.id">{{item.name}}</ng-option>
+                                        </ng-select>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <button type="submit" class="hidden"></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- Receptions Filter End -->
+            <div class="card">
+                <div class="row">
+                    <div class="col-md-6 col-12">
+                        <div class="d-flex justify-content-between align-items-center m-1">
+                            <label class="d-flex align-items-center">Mostrar
+                                <select class="form-control mx-25"
+                                        [(ngModel)]="_pageModel.limit"
+                                        (ngModelChange)="onChangeLimit($event)">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                entradas
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12 d-flex justify-content-start justify-content-md-end">
+                        <div class="d-flex align-items-center pr-1 pb-1 pb-md-0">
+                            <form [formGroup]="_filterSearch">
+                                <input type="text"
+                                       class="form-control ml-25"
+                                       formControlName="search"
+                                       spellcheck="false"
+                                       placeholder="Buscar"
+                                       (keyup)="onSearchFilter()"/>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <ngx-datatable
+                        class="bootstrap core-bootstrap"
+                        [rows]="rows"
+                        [columnMode]="ColumnMode.force"
+                        [headerHeight]="50"
+                        [footerHeight]="50"
+                        [rowHeight]="'auto'"
+                        [scrollbarH]="true"
+                        [externalPaging]="true"
+                        [externalSorting]="true"
+                        [loadingIndicator]="true"
+                        [count]="_pageModel.count"
+                        [offset]="_pageModel.offset"
+                        [limit]="_pageModel.limit"
+                        [sortType]="SortType.single"
+                        (page)="onPageCallback($event)"
+                        (sort)="onSortCallback($event)">
+                    <ngx-datatable-column name="Número" prop="purchase_number" [width]="25">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="d-flex align-items-center">
+                                {{ row.purchase.number }}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Fecha" prop="date" [width]="25">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="No Documento" prop="document_number" [width]="30">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Proveedor" prop="provider_name" [width]="150">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <ng-container *ngIf="row.purchase.provider">
+                                <div class="d-flex align-items-center">
+                                    <div class="cell-line-height">
+                                        <a routerLink="" class="font-medium-1 d-block">
+                                            <span class="font-weight-bold">{{ row.purchase.provider.reason_social }}</span>
+                                        </a>
+                                        <span class="text-muted font-small-2"> {{ row.purchase.provider.email }}</span>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Trabajador" prop="user_employee_name" [width]="100" [sortable]="false">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            {{ row.purchase.user_employee.name + ' ' + row.purchase.user_employee.last_name }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Autoriza" prop="user_authorize_name" [width]="100" [sortable]="false">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            {{ row.purchase.user_authorize.name + ' ' + row.purchase.user_authorize.last_name }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Sucursal" prop="branch_office_name" [width]="60">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="d-flex align-items-center">
+                                {{ row.purchase.branch_office.name }}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Moneda" prop="currency" [width]="20" [sortable]="false">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="d-flex align-items-center" *ngFor="let currency of _currencies">
+                                {{ (currency.id === row.purchase.currency) ? currency.name : ''}}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Total" prop="total" [width]="40" [sortable]="false">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="align-items-center">
+                                $ {{ row.total | mask:'separator.2':',' }}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ng-container *ngIf="this._permissions_values.read || this._permissions_values.update">
+                        <ngx-datatable-column name="Acciones" [width]="35" [sortable]="false">
+                            <ng-template ngx-datatable-cell-template let-row="row">
+                                <ng-container *ngIf="row.status === 'EN_RECEPCION'">
+                                    <a style="color: #000 !important;" (click)="onUpdateReception($event,  row)"
+                                       class="text-primary"
+                                       tooltipClass="fadeInAnimation"
+                                       placement="left-bottom"
+                                       ngbTooltip="Editar"
+                                       *appPermission="_permissions.update">
+                                        <span [data-feather]="'edit'" [size]="16" [class]="'mr-50'"></span>
+                                    </a>
+                                </ng-container>
+                                <ng-container *ngIf="row.status !== 'EN_RECEPCION'">
+                                    <a (click)="onGetFile(row)"
+                                       class="text-success"
+                                       tooltipClass="fadeInAnimation"
+                                       placement="left-bottom"
+                                       ngbTooltip="Descargar PDF"
+                                       *appPermission="_permissions.read">
+                                        <span [data-feather]="'printer'" [size]="16" [class]="'mr-50'"></span>
+                                    </a>
+                                </ng-container>
+                                <ng-container *ngIf="row.document_number && row.status === 'EN_RECEPCION'">
+                                    <a (click)="onMarkAsReceived($event, row)"
+                                       class="text-warning"
+                                       tooltipClass="fadeInAnimation"
+                                       placement="left-bottom"
+                                       ngbTooltip="Marcar como Recibida"
+                                       *appPermission="_permissions.read">
+                                        <span [data-feather]="'check'" [size]="16" [class]="'mr-50'"></span>
+                                    </a>
+                                </ng-container>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ng-container>
+                </ngx-datatable>
+            </div>
+        </section>
+        <!-- Reception List End -->
+    </div>
+</div>

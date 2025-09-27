@@ -1,0 +1,140 @@
+<form [formGroup]="_addNewProductForm" (ngSubmit)="onCreate()" xmlns="http://www.w3.org/1999/html">
+    <div class="modal-header bg-primary">
+        <img class="icon_product" src="assets/images/icons/system/menu/icon_product.svg">
+        <h2 class="modal-title text-white" id="new-product-modal">Nuevo Producto</h2>
+        <button type="button" class="close" (click)="onClose()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body" tabindex="0" ngbAutofocus>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label for="product_catalogue">Clave SAT</label>
+                <ng-select id="product_catalogue" class="form-control-select" formControlName="product_catalogue"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_catalogue.errors }"
+                    [loading]="_loadingCatalog">
+                    <ng-option value="" disabled selected>Clave SAT</ng-option>
+                    <ng-option *ngFor="let item of _catalogues" [value]="item.id">
+                        {{ item.key_sat + ' - ' + item.description }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.product_catalogue.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_catalogue.errors.required">Clave SAT es requerida</div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="name">Nombre</label>
+                <input type="text" class="form-control" id="name"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.name.errors }" formControlName="name"
+                    placeholder="Nombre" />
+                <div *ngIf="_submitted && controls.name.errors" class="invalid-feedback">
+                    <div *ngIf="controls.name.errors.required"> Nombre es requerido</div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="product_description">Descripción</label>
+                <textarea name="product_description" class="form-control" formControlName="product_description"
+                    placeholder="Descripción"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_description.errors }">
+                </textarea>
+                <div *ngIf="_submitted && controls.product_description.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_description.required">
+                        Descripción es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_provider">Proveedor</label>
+                <ng-select id="product_provider" class="form-control-select" formControlName="product_provider"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_provider.errors }"
+                    [loading]="_loadingProvider">
+                    <ng-option *ngFor="let item of _providers" [value]="item.id">
+                        {{item.reason_social}}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.product_provider.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_provider.errors.required">
+                        Proveedor es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_purchase_price">Precio de Compra</label>
+                <input type="text" class="form-control" id="product_purchase_price"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.product_purchase_price.errors }"
+                    formControlName="product_purchase_price" prefix="$ " mask="separator.2"
+                    (blur)="onBlurPrice('product_purchase_price')">
+                <div *ngIf="_submitted && controls.product_purchase_price.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_purchase_price.errors.required">
+                        Precio de Compra es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_price_level">Nivel de Precio (%)</label>
+                <input type="text" class="form-control" id="product_price_level"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.product_price_level.errors }"
+                    formControlName="product_price_level" mask="separator.2" (blur)="onBlurPriceLevel()"
+                    (keyup)="onChangeTotal('product_price_level')">
+                <div *ngIf="_submitted && controls.product_price_level.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_price_level.errors.required">
+                        Nivel de Precio es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_sale_price">Precio de Venta</label>
+                <input type="text" class="form-control" id="product_sale_price"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.product_sale_price.errors }"
+                    formControlName="product_sale_price" prefix="$ " mask="separator.2"
+                    (blur)="onBlurPrice('product_sale_price')">
+                <div *ngIf="_submitted && controls.product_sale_price.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_sale_price.errors.required">
+                        Precio de Venta es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_unit_measurement">Unidad de Medida</label>
+                <ng-select id="product_unit_measurement" class="form-control-select"
+                    formControlName="product_unit_measurement"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_unit_measurement.errors }">
+                    <ng-option *ngFor="let item of _unit_measurements" [value]="item.id">
+                        {{item.description}}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.product_unit_measurement.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_unit_measurement.errors.required">
+                        Unidad de Medida es requerida
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_category">Categoría</label>
+                <ng-select id="product_category" class="form-control-select" formControlName="product_category"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_category.errors }"
+                    (change)="onChangeCategory($event)">
+                    <ng-option *ngFor="let item of _categories" [value]="item.id">
+                        {{item.name}}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.product_category.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_category.errors.required">
+                        Categoría es requerida
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success" rippleEffect>Guardar</button>
+        <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect> Cancelar</button>
+    </div>
+</form>

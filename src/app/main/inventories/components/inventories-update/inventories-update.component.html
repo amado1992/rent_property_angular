@@ -1,0 +1,119 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <form [formGroup]="_updateInventoryForm" (ngSubmit)="onUpdate()">
+            <section class="invoice-preview-wrapper">
+                <div class="row invoice-preview">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <img class="icon_invoice"
+                                        src="assets/images/icons/system/menu/icon_inventories.svg">
+                                    <h5 class="mb-0 font-medium-5 text-primary"
+                                        style="margin-top: 3px !important;color: #7a7b7d !important;">
+                                        Editar inventario</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="branch_offices_id">Sucursal</label>
+                                        <ng-select id="branch_offices_id" class="form-control-select"
+                                            formControlName="branch_offices_id"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.branch_offices_id.errors }"
+                                            [loading]="_loadingBranchOffices" (change)="onChangeBranchOffices($event)">
+                                            <ng-option value="" disabled selected>Sucursal</ng-option>
+                                            <ng-option *ngFor="let item of _branchsOffices" [value]="item.id">
+                                                {{ item.number + "-" + item.name }}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="_submitted && controls.branch_offices_id.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="controls.branch_offices_id.errors.required">
+                                                Sucursal es requerida
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-4 col-lg-4 form-group">
+                                        <label for="product_id">Producto</label>
+                                        <ng-select id="product_id" class="form-control-select" placeholder="Buscar"
+                                            name="product_id" formControlName="product_id"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.product_id.errors }"
+                                            notFoundText="No se encontro." [loading]="_loadingProduct"
+                                            (change)="onChangeSelectedProduct($event)"
+                                            (search)="getAllProductsBySearch($event)" [readonly]="false">
+                                            <ng-option value="" disabled selected>Producto</ng-option>
+                                            <ng-option *ngFor="let item of _products" [value]="item.id">
+                                                {{item.number}} - {{item.description}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="_submitted && controls.product_id.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.product_id.errors.required">
+                                                Producto es requerido
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-4 col-lg-4 form-group">
+                                        <label for="quantity">Cantidad</label>
+                                        <input type="number" class="form-control" id="quantity"
+                                            [ngClass]="{ 'is-invalid': _submitted && controls.quantity.errors }"
+                                            formControlName="quantity" placeholder="Cantidad" />
+                                        <div *ngIf="_submitted && controls.quantity.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.quantity.errors.required">
+                                                Cantidad es requerida
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-4 col-lg-4 form-group">
+                                        <label for="purchase_price">Precio de compra</label>
+                                        <input type="number" class="form-control" id="purchase_price"
+                                            [ngClass]="{ 'is-invalid': _submitted && controls.purchase_price.errors }"
+                                            formControlName="purchase_price" placeholder="Precio de compra" />
+                                        <div *ngIf="_submitted && controls.purchase_price.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="controls.purchase_price.errors.required">
+                                                Precio de compra es requerido
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12 col-md-4 col-lg-4 form-group">
+                                        <label for="sales_price">Precio de venta unitario</label>
+                                        <input type="number" class="form-control" id="sales_price"
+                                            [ngClass]="{ 'is-invalid': _submitted && controls.sales_price.errors }"
+                                            formControlName="sales_price" placeholder="Precio de venta unitario" />
+                                        <div *ngIf="_submitted && controls.sales_price.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.sales_price.errors.required">
+                                                Precio de venta unitario es requerido
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12 col-md-4 col-lg-4 form-group">
+                                        <label for="sold">Valor total</label>
+                                        <input type="number" class="form-control" id="sold"
+                                            [ngClass]="{ 'is-invalid': _submitted && controls.sold.errors }"
+                                            formControlName="sold" placeholder="Valor total" />
+                                        <div *ngIf="_submitted && controls.sold.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.sold.errors.required">
+                                                Valor total es requerido
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="submit" class="btn btn-success" rippleEffect> Guardar</button>
+                                    <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect>
+                                        Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </div>
+</div>

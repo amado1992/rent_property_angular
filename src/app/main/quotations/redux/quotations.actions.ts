@@ -1,0 +1,32 @@
+import {createAction, props} from '@ngrx/store';
+
+import {Filter, FilterModel} from '../../common/models/filter.model';
+
+export const getAllQuotations = createAction('[Quotations] Get All Quotations');
+export const getAllQuotationsComplete = createAction('[Quotations] Get All Quotations Complete', props<{ data: any }>());
+export const getAllQuotationsBySearch = createAction('[Quotations] Get All Quotations By Search', props<{ params: any }>());
+export const getAllQuotationsBySearchComplete = createAction('[Quotations] Get All Quotations By Search Complete', props<{ data: any }>());
+export const filterAllQuotations = createAction('[Quotations] Filter All Quotations', props<{ filter: FilterModel }>());
+export const filterAllQuotationsComplete = createAction('[Quotations] Filter All Quotations Complete', props<{ data: any }>());
+export const addNewQuotation = createAction('[Quotations] Add New Quotation', props<{ params: any }>());
+export const addNewQuotationComplete = createAction('[Quotations] Add New Quotation Complete', props<{ data: any }>());
+export const saveQuotation = createAction('[Quotations] Save Quotation', props<{ params: any }>());
+export const saveQuotationComplete = createAction('[Quotations] Save Quotation Complete', props<{ data: any }>());
+export const updateQuotation = createAction('[Quotations] Update Quotation', props<{ params: any }>());
+export const updateQuotationComplete = createAction('[Quotations] Update Quotation Complete', props<{ data: any }>());
+export const destroyQuotation = createAction('[Quotations] Destroy Quotation', props<{ params: any }>());
+export const destroyQuotationComplete = createAction('[Quotations] Destroy Quotation Complete', props<{ data: any }>());
+export const getQuotationFile = createAction('[Quotations] Get Quotation File', props<{ params: any }>());
+export const getQuotationFileComplete = createAction('[Quotations] Get Quotation File Complete', props<{ data: any }>());
+export const getQuotationFileWithOtherFormat = createAction('[Quotations] Get Quotation File With Other Format', props<{ params: any }>());
+export const getQuotationFileWithOtherFormatComplete = createAction('[Quotations] Get Quotation File With Other Format Complete', props<{ data: any }>());
+export const getQuotationsExportExcel = createAction('[Quotations] Get Quotations Export Excel', props<{ filters: Filter[] }>());
+export const getQuotationsExportExcelComplete = createAction('[Quotations] Get Quotations Export Excel Complete', props<{ data: any }>());
+export const sendQuotationByEmail = createAction('[Quotations] Send Quotation By Email', props<{ params: any }>());
+export const sendQuotationByEmailComplete = createAction('[Quotations] Send Quotation By Email Complete', props<{ data: any }>());
+export const sendQuotationToPurchase = createAction('[Quotations] Send Quotation to Purchase', props<{ params: any }>());
+export const sendQuotationToPurchaseComplete = createAction('[Quotations] Send Quotation to Purchase Complete', props<{ data: any }>());
+export const sendQuotationToInvoice = createAction('[Quotations] Send Quotation to Invoice', props<{ params: any }>());
+export const sendQuotationToInvoiceComplete = createAction('[Quotations] Send Quotation to Invoice Complete', props<{ data: any }>());
+export const sendQuotationToInvoiceForStamp = createAction('[Quotations] Send Quotation to Invoice For Stamp', props<{ params: any }>());
+export const sendQuotationToInvoiceForStampComplete = createAction('[Quotations] Send Quotation to Invoice For Stamp Complete', props<{ data: any }>());

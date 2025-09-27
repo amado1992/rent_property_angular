@@ -1,0 +1,122 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <form [formGroup]="_addNewRemissionForm" (ngSubmit)="onCreate()">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="d-flex align-items-center">
+                                <img width="24" height="24" src="assets/images/icons/system/menu/icon_remission.svg">
+                                <h5 class="mb-0 font-medium-5 text-danger" style="color: #7a7b7d !important;">Nueva Remisión</h5>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12 col-md-3 form-group">
+                                    <label for="date">Fecha</label>
+                                    <input type="date"
+                                           class="form-control"
+                                           id="date"
+                                           formControlName="date"
+                                           [ngClass]="{ 'is-invalid error': _submitted && controls.date.errors }"
+                                           placeholder="Fecha de Creación">
+                                    <div *ngIf="_submitted && controls.date.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.date.errors.required">
+                                            Fecha es requerida
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 form-group">
+                                    <label for="receives">Recibe</label>
+                                    <input type="text"
+                                           class="form-control"
+                                           id="receives"
+                                           formControlName="receives"
+                                           [ngClass]="{ 'is-invalid error': _submitted && controls.receives.errors }"
+                                           placeholder="Recibe">
+                                    <div *ngIf="_submitted && controls.receives.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.receives.errors.required">
+                                            Recibe es requerida
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 form-group">
+                                    <label for="location">Ubicación</label>
+                                    <input type="text"
+                                           class="form-control"
+                                           id="location"
+                                           formControlName="location"
+                                           [ngClass]="{ 'is-invalid error': _submitted && controls.location.errors }"
+                                           placeholder="Ubicación">
+                                    <div *ngIf="_submitted && controls.location.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.location.errors.required">
+                                            Ubicación es requerida
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<div class="col-12 col-md-3 form-group">
+                                    <label for="quotation">Cotización</label>
+                                    <ng-select id="quotation"
+                                               class="form-control-select"
+                                               formControlName="quotation"
+                                               notFoundText="No se encontro."
+                                               [loading]="_loadingQuotation"
+                                               (change)="onChangeQuotation($event)"
+                                               (search)="getAllQuotationsBySearch($event)">
+                                        <ng-option value="" disabled selected>Cotización (Escriba 1 o más caracteres)</ng-option>
+                                        <ng-option *ngFor="let item of _quotations" [value]="item.id">
+                                            {{item.number}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="_submitted && controls.quotation.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.quotation.errors.required">
+                                            Ubicación es requerida
+                                        </div>
+                                    </div>
+                                </div>-->
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-md-6 form-group">
+                                    <label for="address">Dirección</label>
+                                    <textarea class="form-control"
+                                              id="address"
+                                              rows="4"
+                                              placeholder="Dirección"
+                                              [ngClass]="{ 'is-invalid': _submitted && controls.address.errors }"
+                                              formControlName="address">
+                                    </textarea>
+                                    <div *ngIf="_submitted && controls.address.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.address.errors.required">
+                                            Dirección es requerida
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 form-group">
+                                    <label for="observations">Observaciones</label>
+                                    <textarea class="form-control"
+                                              id="observations"
+                                              rows="4"
+                                              placeholder="Observaciones"
+                                              [ngClass]="{ 'is-invalid': _submitted && controls.observations.errors }"
+                                              formControlName="observations">
+                                    </textarea>
+                                    <div *ngIf="_submitted && controls.observations.errors" class="invalid-feedback">
+                                        <div *ngIf="controls.observations.errors.required">
+                                            Observaciones es requerida
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <app-remission-product-item [products]="_products">
+                    </app-remission-product-item>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success" rippleEffect> Guardar</button>
+                        <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect> Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,1313 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+                        <li class="breadcrumb-item"><a routerLink="/contracts/index">Contratos</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            <div class="d-flex flex-row mb-2">
+                                <div class="pl-0 font-weight-bold text-uppercase">
+                                    Contrato: {{contract.folio}}
+                                </div>
+                                <div class="pl-1 font-weight-bold text-uppercase">
+                                    Propiedad: {{contract.property?.name}}
+                                </div>
+                                <div class="pl-1 font-weight-bold text-uppercase">
+                                    Cliente: {{contract.customer?.reason_social}}
+                                </div>
+                            </div>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <ul ngbNav #nav="ngbNav" class="nav-tabs">
+            <!-- Tab 1 -->
+            <li ngbNavItem>
+                <a ngbNavLink><span>
+                        <img src="assets/images/icons/system/menu/icon_pagos.svg" alt="Pagos" height="24" width="24" />
+                    </span>Pagos</a>
+                <ng-template ngbNavContent>
+                    <app-payments-index [contractId]="contract.id"></app-payments-index>
+                </ng-template>
+            </li>
+
+            <!-- Tab 2 -->
+            <li ngbNavItem>
+                <a ngbNavLink><span>
+                        <img src="assets/images/icons/system/menu/icon_facturas.svg" alt="Gastos" height="24"
+                            width="24" />
+                    </span>Gastos</a>
+                <ng-template ngbNavContent>
+                    <app-expenses-index [contractId]="contract.id"></app-expenses-index>
+                </ng-template>
+            </li>
+        </ul>
+
+        <div [ngbNavOutlet]="nav" class="mt-2"></div>
+
+        <div class="content-wrapper">
+            <div class="content-body">
+                <form [formGroup]="_updateContractForm" (ngSubmit)="onUpdate()">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg"
+                                            src="assets/images/icons/system/menu/icon_arrendamientos.svg">
+                                        <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Editar contrato</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex flex-row mb-2">
+                                        <div class="pl-0 font-weight-bold text-uppercase">
+                                            Contrato: {{contract.folio}}
+                                        </div>
+                                        <div class="pl-1 font-weight-bold text-uppercase">
+                                            Propiedad: {{contract.property?.name}}
+                                        </div>
+                                        <div class="pl-1 font-weight-bold text-uppercase">
+                                            Cliente: {{contract.customer?.reason_social}}
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 col-lg-3 col-xl-3 form-group">
+                                            <label for="lease_start_date">Incio de renta</label>
+                                            <input type="date" class="form-control" id="lease_start_date"
+                                                formControlName="lease_start_date"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.lease_start_date.errors }"
+                                                placeholder="Incio de renta">
+                                            <div *ngIf="_submitted && controls.lease_start_date.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.lease_start_date.errors.required">
+                                                    Incio de renta es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-3 col-lg-3 col-xl-3 form-group">
+                                            <label for="lease_end_date">Fin de renta</label>
+                                            <input type="date" class="form-control" id="lease_end_date"
+                                                formControlName="lease_end_date"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.lease_end_date.errors }"
+                                                placeholder="Fin de renta">
+                                            <div *ngIf="_submitted && controls.lease_end_date.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.lease_end_date.errors.required">
+                                                    Fin de renta es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-3 col-lg-3 col-xl-3 form-group">
+                                            <label for="contract_no">Número de contrato</label>
+                                            <input type="text" class="form-control" id="contract_no"
+                                                [ngClass]="{ 'is-invalid': _submitted && controls.contract_no.errors }"
+                                                formControlName="contract_no" placeholder="Número de contrato" />
+                                            <div *ngIf="_submitted && controls.contract_no.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.contract_no.errors.required">
+                                                    Número de contrato es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-3 col-lg-3 col-xl-3 form-group">
+                                            <label for="mi_x">MI</label>
+                                            <input type="text" class="form-control" id="mi_x"
+                                                [ngClass]="{ 'is-invalid': _submitted && controls.mi_x.errors }"
+                                                formControlName="mi_x" placeholder="MI" />
+                                            <div *ngIf="_submitted && controls.mi_x.errors" class="invalid-feedback">
+                                                <div *ngIf="controls.mi_x.errors.required">
+                                                    MI es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-3 col-lg-3 col-xl-3 form-group">
+                                            <label for="use_custom_folio">Usar folio personalizado</label>
+                                            <ng-select id="use_custom_folio" class="form-control-select"
+                                                formControlName="use_custom_folio"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.use_custom_folio.errors }"
+                                                placeholder="Usar folio personalizado">
+                                                <ng-option *ngFor="let item of use_custom_folio" [value]="item.id">
+                                                    {{ item.name }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.use_custom_folio.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.use_custom_folio.errors.required">
+                                                    Usar folio personalizado es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div *ngIf="this._updateContractForm.get('use_custom_folio').value"
+                                            class="col-12 col-md-3 col-lg-3 col-xl-3 form-group">
+                                            <label for="custom_folio">Folio personalizado</label>
+                                            <input type="text" class="form-control" id="custom_folio"
+                                                [ngClass]="{ 'is-invalid': _submitted && controls.custom_folio.errors }"
+                                                formControlName="custom_folio" placeholder="Folio personalizado" />
+                                            <div *ngIf="_submitted && controls.custom_folio.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.custom_folio.errors.required">
+                                                    Folio personalizado es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg"
+                                            src="assets/images/icons/system/menu/icon_propietarios.svg">
+                                        <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Propiedad</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="properties_id">Propiedad</label>
+                                            <ng-select placeholder="Propiedad" id="properties_id"
+                                                class="form-control-select" formControlName="properties_id"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.properties_id.errors }"
+                                                (search)="getAllPropertiesBySearch($event)"
+                                                (change)="onChangePrperty($event)" [readonly]="false">
+                                                <ng-option *ngFor="let item of properties" [value]="item.id">
+                                                    {{ item.name }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.properties_id.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.properties_id.errors.required">
+                                                    Propiedad es requerida
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="inline_address">Dirección</label>
+                                            <textarea disabled="true" name="inline_address" class="form-control"
+                                                formControlName="inline_address" placeholder="Dirección">
+                                    </textarea>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="total_surface">Superficie</label>
+                                            <div class="input-group">
+                                                <input disabled="true" type="number" class="form-control"
+                                                    id="total_surface" formControlName="total_surface"
+                                                    placeholder="Superficie" />
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">m²</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="bedroom">Recámaras</label>
+                                            <input disabled="true" type="number" class="form-control" id="bedroom"
+                                                formControlName="bedroom" placeholder="Recámaras" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="bathroom">Baños</label>
+                                            <input disabled="true" type="number" class="form-control" id="bathroom"
+                                                formControlName="bathroom" placeholder="Baños" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="parking">Estacionamientos</label>
+                                            <input disabled="true" type="number" class="form-control" id="parking"
+                                                formControlName="parking" placeholder="Estacionamientos" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="number_parking_spaces">Número de estacionamiento</label>
+                                            <textarea disabled="true" name="number_parking_spaces" class="form-control"
+                                                formControlName="number_parking_spaces"
+                                                placeholder="Número de estacionamiento">
+                                                </textarea>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="basement_assigned_parking">Sótano asignado del
+                                                estacionamiento</label>
+                                            <textarea disabled="true" name="basement_assigned_parking"
+                                                class="form-control" formControlName="basement_assigned_parking"
+                                                placeholder="Sótano asignado del estacionamiento">
+                                                </textarea>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="furnished">Amueblado</label>
+                                            <input disabled="true" type="text" class="form-control" id="furnished"
+                                                formControlName="furnished" placeholder="Amueblado" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="includes_internet">Internet incluido</label>
+                                            <input disabled="true" type="text" class="form-control"
+                                                id="includes_internet" formControlName="includes_internet"
+                                                placeholder="Internet incluido" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="maintenance_price">Precio de mantenimiento</label>
+                                            <input disabled="true" type="text" class="form-control"
+                                                id="maintenance_price" formControlName="maintenance_price"
+                                                placeholder="Precio de mantenimiento" />
+                                        </div>
+
+                                        <div class="col-2 form-group">
+                                            <fieldset>
+                                                <div>
+                                                    <input disabled="true" class="custom-input" type="checkbox"
+                                                        id="elevators" name="elevators" formControlName="elevators" />
+                                                    <label for="coding">Elevador</label>
+                                                </div>
+                                                <div>
+                                                    <input disabled="true" class="custom-input" type="checkbox"
+                                                        id="integral_kitchen" name="integral_kitchen"
+                                                        formControlName="integral_kitchen" />
+                                                    <label for="integral_kitchen">Cocina integral</label>
+                                                </div>
+                                                <div>
+                                                    <input disabled="true" class="custom-input" type="checkbox"
+                                                        id="security" name="security" formControlName="security" />
+                                                    <label for="security">Seguridad</label>
+                                                </div>
+
+                                                <div>
+                                                    <input disabled="true" class="custom-input" type="checkbox"
+                                                        id="swimming_pool" name="swimming_pool"
+                                                        formControlName="swimming_pool" />
+                                                    <label for="swimming_pool">Piscina</label>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+
+                                        <div class="col-2 form-group">
+                                            <fieldset>
+                                                <div>
+                                                    <input disabled="true" class="custom-input" type="checkbox"
+                                                        id="playground_area" name="playground_area"
+                                                        formControlName="playground_area" />
+                                                    <label for="playground_area">Área de juegos</label>
+                                                </div>
+
+                                                <div>
+                                                    <input disabled="true" class="custom-input" type="checkbox" id="gym"
+                                                        name="gym" formControlName="gym" />
+                                                    <label for="gym">Gimnasio</label>
+                                                </div>
+
+                                                <div>
+                                                    <input disabled="true" class="custom-input" type="checkbox"
+                                                        id="party_room" name="party_room"
+                                                        formControlName="party_room" />
+                                                    <label for="party_room">Sala de fiestas</label>
+                                                </div>
+
+                                                <div>
+                                                    <input disabled="true" class="custom-input" type="checkbox"
+                                                        id="multi_purpose_room" name="multi_purpose_room"
+                                                        formControlName="multi_purpose_room" />
+                                                    <label for="multi_purpose_room">Sala de uso múltiple</label>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+
+                                        <div class="col-2 form-group">
+                                            <fieldset>
+                                                <div>
+                                                    <input disabled="true" class="custom-input" type="checkbox"
+                                                        id="no_pets" name="no_pets" formControlName="no_pets" />
+                                                    <label for="no_pets">Mascotas</label>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-12 mt-1">
+                                            <div class="d-flex justify-content-start align-items-center">
+                                                <img class="icon_svg"
+                                                    src="assets/images/icons/system/menu/icon_phone.svg">
+                                                <h6 class="mb-0 font-medium-5 border-bottom"
+                                                    style="color: #7a7b7d !important;">
+                                                    Contacto</h6>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="name_administration_contact">Nombre administración</label>
+                                            <input disabled="true" type="text" class="form-control"
+                                                id="name_administration_contact"
+                                                formControlName="name_administration_contact"
+                                                placeholder="Nombre administración" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="email_administration_contact">Correo electrónico
+                                                administración</label>
+                                            <input disabled="true" type="text" class="form-control"
+                                                id="email_administration_contact"
+                                                formControlName="email_administration_contact"
+                                                placeholder="Correo electrónico administración" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="phone_administration_contact">Teléfono administración</label>
+                                            <div class="input-group input-group-merge">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text" id="area-contact-phone">
+                                                        + {{_area}}
+                                                    </span>
+                                                </div>
+                                                <input disabled="true" type="text" class="form-control"
+                                                    id="phone_administration_contact" mask="00 0000 0000"
+                                                    formControlName="phone_administration_contact"
+                                                    placeholder="Teléfono administración" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="name_lobby_contact">Nombre lobby</label>
+                                            <input disabled="true" type="text" class="form-control"
+                                                id="name_lobby_contact" formControlName="name_lobby_contact"
+                                                placeholder="Nombre lobby" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="phone_lobby_contact">Teléfono lobby</label>
+                                            <div class="input-group input-group-merge">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text" id="area-contact-phone">
+                                                        + {{_area}}
+                                                    </span>
+                                                </div>
+                                                <input disabled="true" type="text" class="form-control"
+                                                    id="phone_lobby_contact" mask="00 0000 0000"
+                                                    formControlName="phone_lobby_contact"
+                                                    placeholder="Teléfono lobby" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg" src="assets/images/icons/system/menu/icon_facturas.svg">
+                                        <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Gasto inicial y único
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="legal_policy">Póliza jurídica</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input (change)="onChange($event)" [attr.min]="0" type="number"
+                                                    class="form-control" id="legal_policy"
+                                                    [ngClass]="{ 'is-invalid': _submitted && controls.legal_policy.errors }"
+                                                    formControlName="legal_policy" placeholder="Póliza jurídica" />
+                                            </div>
+                                            <div *ngIf="_submitted && controls.legal_policy.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.legal_policy.errors.required">
+                                                    Póliza jurídica es requerida
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="percent">Fee MAGNOME</label>
+                                            <ng-select placeholder="Fee MAGNOME" id="percent"
+                                                class="form-control-select" formControlName="percent"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.percent.errors }"
+                                                (change)="onChangePercent($event)">
+                                                <ng-option *ngFor="let item of singlePercent" [value]="item.id">
+                                                    {{item.name}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.percent.errors" class="invalid-feedback">
+                                                <div *ngIf="controls.percent.errors.required">
+                                                    Fee MAGNOME es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="total_initial_onetime_expense">Total</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input disabled="true" type="number" [attr.min]="0" class="form-control"
+                                                    id="total_initial_onetime_expense"
+                                                    [ngClass]="{ 'is-invalid': _submitted && controls.total_initial_onetime_expense.errors }"
+                                                    formControlName="total_initial_onetime_expense"
+                                                    placeholder="Total" />
+                                            </div>
+                                            <div *ngIf="_submitted && controls.total_initial_onetime_expense.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.total_initial_onetime_expense.errors.required">
+                                                    Total es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg" src="assets/images/icons/system/menu/icon_deposit.svg">
+                                        <h5 class="mb-0 font-medium-5"
+                                            style="color: #7a7b7d !important; margin-left: 3px !important;">Depósito en
+                                            garantía</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="guarantee_deposit">Depósito en Garantía Magnome</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input (change)="onChangeGuaranteeDepositMagnome($event)" type="number"
+                                                    class="form-control" id="guarantee_deposit"
+                                                    [ngClass]="{ 'is-invalid': _submitted && controls.guarantee_deposit.errors }"
+                                                    formControlName="guarantee_deposit"
+                                                    placeholder="Depósito en Garantía Magnome" />
+                                            </div>
+                                            <div *ngIf="_submitted && controls.guarantee_deposit.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.guarantee_deposit.errors.required">
+                                                    Depósito en Garantía Magnome es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="guarantee_deposit_proprietary">Depósito en Garantía
+                                                Propietario</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input (change)="onChangeGuaranteeDepositProprietary($event)"
+                                                    type="number" class="form-control"
+                                                    id="guarantee_deposit_proprietary"
+                                                    [ngClass]="{ 'is-invalid': _submitted && controls.guarantee_deposit_proprietary.errors }"
+                                                    formControlName="guarantee_deposit_proprietary"
+                                                    placeholder="Depósito en Garantía Propietario" />
+                                            </div>
+                                            <div *ngIf="_submitted && controls.guarantee_deposit_proprietary.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.guarantee_deposit_proprietary.errors.required">
+                                                    Depósito en Garantía Propietario es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="guarantee_deposit_percent">Fee</label>
+                                            <ng-select placeholder="Fee" id="guarantee_deposit_percent"
+                                                class="form-control-select" formControlName="guarantee_deposit_percent"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.guarantee_deposit_percent.errors }"
+                                                (change)="onChangeGuaranteeDepositPercent($event)">
+                                                <ng-option *ngFor="let item of fee" [value]="item.id">
+                                                    {{item.name}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.guarantee_deposit_percent.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.guarantee_deposit_percent.errors.required">
+                                                    Fee es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="total_guarantee_deposit">Total de depósito en garantía
+                                                Magnome</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input disabled="true" type="number" [attr.min]="0" class="form-control"
+                                                    id="total_guarantee_deposit"
+                                                    [ngClass]="{ 'is-invalid': _submitted && controls.total_guarantee_deposit.errors }"
+                                                    formControlName="total_guarantee_deposit"
+                                                    placeholder="Total de depósito en garantía Magnome" />
+                                            </div>
+                                            <div *ngIf="_submitted && controls.total_guarantee_deposit.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.total_guarantee_deposit.errors.required">
+                                                    Total de depósito en garantía Magnome es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="total_guarantee_deposit_proprietary">Total de depósito en
+                                                garantía
+                                                Propietario</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input disabled="true" type="number" [attr.min]="0" class="form-control"
+                                                    id="total_guarantee_deposit_proprietary"
+                                                    [ngClass]="{ 'is-invalid': _submitted && controls.total_guarantee_deposit_proprietary.errors }"
+                                                    formControlName="total_guarantee_deposit_proprietary"
+                                                    placeholder="Total de depósito en garantía Propietario" />
+                                            </div>
+                                            <div *ngIf="_submitted && controls.total_guarantee_deposit_proprietary.errors"
+                                                class="invalid-feedback">
+                                                <div
+                                                    *ngIf="controls.total_guarantee_deposit_proprietary.errors.required">
+                                                    Total de depósito en garantía Propietario es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg" src="assets/images/icons/system/menu/icon_inquilinos.svg">
+                                        <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Cliente</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="customers_id">Cliente</label>
+                                            <ng-select id="customers_id" class="form-control-select"
+                                                formControlName="customers_id"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.customers_id.errors }"
+                                                [loading]="_loadingCustomer" (change)="onChangeCustomer($event)"
+                                                (search)="getAllCustomers($event)" [readonly]="false"
+                                                placeholder="Cliente">
+                                                <ng-option *ngFor="let item of _customers" [value]="item.id">
+                                                    {{ item.reason_social }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.customers_id.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.customers_id.errors.required">
+                                                    Cliente es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="rfc">RFC - (El Genérico: XAXX010101000)</label>
+                                            <input disabled="true" type="text" class="form-control" id="rfc"
+                                                formControlName="rfc" placeholder="RFC" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="fiscal_regimen">Régimen Fiscal</label>
+                                            <input disabled="true" type="text" class="form-control" id="fiscal_regimen"
+                                                formControlName="fiscal_regimen" placeholder="Régimen Fiscal" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="use_cfdi">Uso de CFDI</label>
+                                            <input disabled="true" type="text" class="form-control" id="use_cfdi"
+                                                formControlName="use_cfdi" placeholder="Uso de CFDI" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="email">Correo Electrónico</label>
+                                            <input disabled="true" type="text" class="form-control" id="email"
+                                                formControlName="email" placeholder="Correo Electrónico" />
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="cellphone">Celular</label>
+                                            <div class="input-group input-group-merge">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text" id="area-cellphone">
+                                                        + {{_area}}
+                                                    </span>
+                                                </div>
+                                                <input disabled="true" type="text" class="form-control" id="cellphone"
+                                                    mask="00 0000 0000" formControlName="cellphone"
+                                                    placeholder="Celular" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="phone">Teléfono</label>
+                                            <div class="input-group input-group-merge">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text" id="area-phone">
+                                                        + {{_area}}
+                                                    </span>
+                                                </div>
+                                                <input disabled="true" type="text" class="form-control" id="phone"
+                                                    mask="00 0000 0000" formControlName="phone"
+                                                    placeholder="Teléfono" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg" src="assets/images/icons/system/menu/icon_facturas.svg">
+                                        <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Gastos mensuales</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 form-group">
+                                            <label for="rental_price">Precio de renta</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input [attr.min]="0.01" (change)="onChangeRentalPrice($event)"
+                                                    type="number" class="form-control" id="rental_price"
+                                                    [ngClass]="{ 'is-invalid': _submitted && controls.rental_price.errors }"
+                                                    formControlName="rental_price" placeholder="Precio de renta" />
+                                            </div>
+                                            <div *ngIf="_submitted && controls.rental_price.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.rental_price.errors.required">
+                                                    Precio de renta es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-3 form-group">
+                                            <label for="internet">Internet</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input [attr.min]="0.01" (change)="onChangeInternet($event)"
+                                                    type="number" class="form-control" id="internet"
+                                                    [ngClass]="{ 'is-invalid': _submitted && controls.internet.errors }"
+                                                    formControlName="internet" placeholder="Internet" />
+                                            </div>
+                                            <div *ngIf="_submitted && controls.internet.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.internet.errors.required">
+                                                    Internet es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 form-group">
+                                            <app-services-products [products]="_products" [totals]="_totals"
+                                                [productIds]="productIds" [branchOfficesId]="0"
+                                                [percent]="_updateContractForm.get('percent').value"
+                                                [totalInitialOnetimeExpense]="_updateContractForm.get('total_initial_onetime_expense').value"
+                                                [rentalPrice]="_updateContractForm.get('rental_price').value"
+                                                [internet]="_updateContractForm.get('internet').value"
+                                                (newItemEvent)="addItem($event)">
+                                            </app-services-products>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg" src="assets/images/icons/system/menu/icon_more.svg">
+                                        <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Otros</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="status">Estado</label>
+                                            <ng-select id="status" class="form-control-select" formControlName="status"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.status.errors }"
+                                                placeholder="Estado">
+                                                <ng-option *ngFor="let item of status" [value]="item.id">
+                                                    {{ item.name }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.status.errors" class="invalid-feedback">
+                                                <div *ngIf="controls.status.errors.required">
+                                                    Estado es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="types_leases_id">Tipo de renta</label>
+                                            <ng-select id="types_leases_id" class="form-control-select"
+                                                formControlName="types_leases_id"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.types_leases_id.errors }"
+                                                (search)="getAllTypesLeaseBySearch($event)" [readonly]="false"
+                                                placeholder="Tipo de renta">
+                                                <ng-option *ngFor="let item of typesLease" [value]="item.id">
+                                                    {{item.name}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.types_leases_id.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.types_leases_id.errors.required">
+                                                    Tipo de renta es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="payment_term">Plazo de Pago</label>
+                                            <ng-select id="payment_term" class="form-control-select"
+                                                formControlName="payment_term"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.payment_term.errors }"
+                                                placeholder="Plazo de Pago">
+                                                <ng-option [value]="30">Mensual</ng-option>
+                                                <ng-option [value]="90">Trimestral</ng-option>
+                                                <ng-option [value]="120">Cuatrimestral</ng-option>
+                                                <ng-option [value]="180">Semestral</ng-option>
+                                                <ng-option [value]="360">Anual</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.payment_term.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.payment_term.errors.required">Plazo de Pago es
+                                                    requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="payment_formats_id">Formato de Pago</label>
+                                            <ng-select id="payment_formats_id" class="form-control-select"
+                                                formControlName="payment_formats_id"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.payment_formats_id.errors }"
+                                                placeholder="Formato de Pago">
+                                                <ng-option *ngFor="let item of _payment_formats" [value]="item.id">
+                                                    {{ item.description }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.payment_formats_id.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.payment_formats_id.errors.required">
+                                                    Formato de Pago es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="payment_comments">Comentarios del pago</label>
+                                            <textarea name="payment_comments" class="form-control"
+                                                formControlName="payment_comments" placeholder="Comentarios del pago"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.payment_comments.errors }">
+                                                </textarea>
+                                            <div *ngIf="_submitted && controls.payment_comments.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.payment_comments.required">
+                                                    Comentarios del pago es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="include_first_payment_receipt">Incluir primer recibo de
+                                                pago</label>
+                                            <ng-select id="include_first_payment_receipt" class="form-control-select"
+                                                formControlName="include_first_payment_receipt"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.include_first_payment_receipt.errors }"
+                                                placeholder="Incluir primer pago">
+                                                <ng-option *ngFor="let item of includeReceiptPayment" [value]="item.id">
+                                                    {{ item.name }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.include_first_payment_receipt.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.include_first_payment_receipt.errors.required">
+                                                    Incluir primer pago es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="surplus">Sobra</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">$</span>
+                                                </div>
+                                                <input [attr.min]="0.00" (change)="onChangeInternet($event)"
+                                                    type="number" class="form-control" id="surplus"
+                                                    [ngClass]="{ 'is-invalid': _submitted && controls.surplus.errors }"
+                                                    formControlName="surplus" placeholder="Sobra" />
+                                            </div>
+                                            <div *ngIf="_submitted && controls.surplus.errors" class="invalid-feedback">
+                                                <div *ngIf="controls.surplus.errors.required">
+                                                    Sobra es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg" src="assets/images/icons/system/menu/icon_template.svg">
+                                        <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Configurar anexo</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="template">Tipo de plantilla</label>
+                                            <ng-select id="template" class="form-control-select"
+                                                formControlName="template"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.template.errors }"
+                                                placeholder="Tipo de plantilla">
+                                                <ng-option *ngFor="let item of types_template" [value]="item.id">
+                                                    {{ item.name }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.template.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.template.errors.required">
+                                                    Tipo de plantilla es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="companies_id">Empresa</label>
+                                            <ng-select id="companies_id" class="form-control-select"
+                                                formControlName="companies_id"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.companies_id.errors }"
+                                                placeholder="Empresa">
+                                                <ng-option *ngFor="let item of companies" [value]="item.id">
+                                                    {{ item.name }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.companies_id.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.companies_id.errors.required">
+                                                    Empresa es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="will_renew">Renovar contrato</label>
+                                            <ng-select id="will_renew" class="form-control-select"
+                                                formControlName="will_renew"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.will_renew.errors }"
+                                                placeholder="Renovar contrato">
+                                                <ng-option *ngFor="let item of will_renew" [value]="item.id">
+                                                    {{ item.name }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.will_renew.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.will_renew.errors.required">
+                                                    Renovar contrato es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="signed_with_owner">Firmado por propietario</label>
+                                            <ng-select id="signed_with_owner" class="form-control-select"
+                                                formControlName="signed_with_owner"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.signed_with_owner.errors }"
+                                                placeholder="Firmado por propietario">
+                                                <ng-option *ngFor="let item of signed_with_owner" [value]="item.id">
+                                                    {{ item.name }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.signed_with_owner.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.signed_with_owner.errors.required">
+                                                    Firmado por propietario es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div *ngIf="this._updateContractForm.get('template').value == 'ENGLISH'"
+                                            class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <label for="note">Nota</label>
+                                            <textarea name="note" class="form-control" formControlName="note"
+                                                placeholder="Nota"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.note.errors }">
+                                                </textarea>
+                                            <div *ngIf="_submitted && controls.note.errors" class="invalid-feedback">
+                                                <div *ngIf="controls.note.required">
+                                                    Nota es requerida
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg" src="assets/images/icons/system/menu/icon_money.svg">
+                                        <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Totales</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <h6 class="font-medium-5 text-primary amounts"
+                                                style="color: #7a7b7d !important;">
+                                                Gasto total mensual</h6>
+                                            <div class="bg-light-secondary text-secondary align-content-center">
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1 mt-2">
+                                                    <p class="m-0">Renta mensual:</p>
+                                                    <p class="m-0">$ {{ _updateContractForm.get('rental_price').value }}
+                                                        MXN</p>
+                                                </div>
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1">
+                                                    <p class="m-0">Internet mensual:</p>
+                                                    <p class="m-0">$ {{ _updateContractForm.get('internet').value }} MXN
+                                                    </p>
+                                                </div>
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1">
+                                                    <p class="m-0">Servicios / Productos:</p>
+                                                    <p class="m-0">$ {{ _totals[0]['total_services_products'] }} MXN</p>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1">
+                                                    <p class="m-0">Fee MAGNOME {{
+                                                        this._updateContractForm.get('percent').value
+                                                        }}%:</p>
+                                                    <p class="m-0">$ {{ _totals[0]['fee'] }} MXN</p>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between"
+                                                    style="border-bottom: solid 1px #747474; margin-left: 12px; margin-right: 12px; margin-top: -10px;">
+                                                </div>
+
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1"
+                                                    style="margin-top: 6px !important;">
+                                                    <p class="m-0">SubTotal:</p>
+                                                    <p class="m-0">$ {{
+                                                        _totals[0]['subtotal_monthly_expense_without_tax'] }}
+                                                        MXN</p>
+                                                </div>
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1">
+                                                    <p class="m-0">IVA:</p>
+                                                    <p class="m-0">$ {{ _totals[0]['total_tax'] }} MXN</p>
+                                                </div>
+                                                <div class="d-flex justify-content-between m-0 p-1 fw-bold font-medium-3"
+                                                    style="color: black;">
+                                                    <p class="m-0">Total:</p>
+                                                    <p class="m-0">$ {{ _totals[0]['total_monthly_expense'] }} MXN</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <h6 class="font-medium-5 text-primary amounts"
+                                                style="color: #7a7b7d !important;">
+                                                Gasto inicial y único</h6>
+                                            <div class="bg-light-secondary text-secondary align-content-center">
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1 mt-2">
+                                                    <p class="m-0">Póliza jurídica:</p>
+                                                    <p class="m-0">$ {{ _updateContractForm.get('legal_policy').value }}
+                                                        MXN</p>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1">
+                                                    <p class="m-0">Fee MAGNOME {{
+                                                        this._updateContractForm.get('percent').value
+                                                        }}%:</p>
+                                                    <p class="m-0">$ {{ feeOnetime }} MXN</p>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1">
+                                                    <p class="m-0">IVA:</p>
+                                                    <p class="m-0">$ {{ ivaLegalPolicy }} MXN</p>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between"
+                                                    style="border-bottom: solid 1px #747474; margin-left: 12px; margin-right: 12px; margin-top: -10px;">
+                                                </div>
+
+                                                <div class="d-flex justify-content-between m-0 p-1 fw-bold font-medium-3"
+                                                    style="color: black;">
+                                                    <p class="m-0">Total:</p>
+                                                    <p class="m-0">$ {{
+                                                        _updateContractForm.get('total_initial_onetime_expense').value
+                                                        }} MXN
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 col-lg-4 col-xl-4 form-group">
+                                            <h6 class="font-medium-5 text-primary amounts"
+                                                style="color: #7a7b7d !important;">
+                                                Gasto total final</h6>
+                                            <div class="bg-light-secondary text-secondary align-content-center">
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1 mt-2">
+                                                    <p class="m-0">Gasto total mensual</p>
+                                                    <p class="m-0">$ {{ _totals[0]['total_monthly_expense'] }} MXN</p>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between m-0 pl-1 pr-1 pb-1">
+                                                    <p class="m-0">Gasto total inicial y único</p>
+                                                    <p class="m-0">$ {{
+                                                        _updateContractForm.get('total_initial_onetime_expense').value
+                                                        }} MXN
+                                                    </p>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between"
+                                                    style="border-bottom: solid 1px #747474; margin-left: 12px; margin-right: 12px; margin-top: -10px;">
+                                                </div>
+                                                <div class="d-flex justify-content-between m-0 p-1 fw-bold font-medium-3"
+                                                    style="color: black;">
+                                                    <p class="m-0">Total:</p>
+                                                    <p class="m-0">$ {{ _totals[0]['total_final_expense'] }} MXN</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <img class="icon_svg"
+                                            src="assets/images/icons/system/configuration/icon_file.svg">
+                                        <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Archivos</h5>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 ml-1 mt-1 mb-1">
+                                    <a [href]="contract.folder_path" target="_blank" class="folder-link"
+                                        title="Abrir carpeta contenedora">
+                                        <img width="28" height="28"
+                                            src="assets/images/icons/system/configuration/icon_folder.svg"
+                                            [alt]="'Folder'" />{{
+                                        contract.folder_name }}
+                                    </a>
+                                </div>
+
+                                <!-- header media -->
+                                <div class="media ml-1">
+                                    <div *ngIf="anyFiles.length > 0; else defaultImage" class="gallery-container">
+                                        <div *ngFor="let item of anyFiles; index as i" class="file-container">
+                                            <!-- Documentos (PDF, DOC, DOCX) -->
+                                            <div *ngIf="isDocument(item.url_complete)" class="document-preview">
+                                                <div class="document-icon">
+                                                    <img *ngIf="isPdfFile(item.url_complete)" width="24" height="24"
+                                                        src="assets/images/icons/system/menu/icon_pdf.svg"
+                                                        [alt]="'Pdf ' + i" />
+
+                                                    <img *ngIf="isWordFile(item.url_complete)" width="24" height="24"
+                                                        src="assets/images/icons/system/configuration/icon_word.svg"
+                                                        [alt]="'Word ' + i" />
+                                                </div>
+                                                <div class="document-title">
+                                                    {{ item.name }}
+                                                </div>
+                                            </div>
+
+                                            <!-- Imágenes (JPEG, PNG, JPG) -->
+                                            <img *ngIf="isImage(item.url_complete)"
+                                                (click)="previewFile(item.url_complete)" class="rounded gallery-image"
+                                                [src]="item.url_complete" height="120" width="120"
+                                                [alt]="'Imagen ' + i" />
+
+                                            <!-- Videos (MP4, MOV) -->
+                                            <video *ngIf="isVideo(item.url_complete)" class="video-preview" height="120"
+                                                width="120" [controls]="controlsVideo" [autoplay]="autoplay"
+                                                [loop]="loop" [muted]="autoplay" playsinline preload="metadata">
+                                                <source [src]="item.url_complete" [type]="item.mime_type">
+                                                Tu navegador no soporta videos HTML5.
+                                            </video>
+
+                                            <!-- Iconos de Acción (comunes para todos los tipos) -->
+                                            <div class="icon-container">
+                                                <img class="download-icon"
+                                                    src="assets/images/icons/system/configuration/icon_download2.svg"
+                                                    (click)="downloadFile(item.url_complete, item.name)"
+                                                    [alt]="'Descargar ' + i" />
+
+                                                <img class="delete-icon"
+                                                    src="assets/images/icons/system/configuration/icon_remove.svg"
+                                                    (click)="deleteImage(i, $event)" [alt]="'Eliminar ' + i" />
+
+                                                <input *ngIf="isImage(item.url_complete)" type="checkbox"
+                                                    [checked]="item.post_image || false"
+                                                    (change)="setAsPostImage(i, $event)" class="post-image-checkbox"
+                                                    [title]="item.post_image ? 'Imagen principal' : 'Marcar como imagen principal'">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ng-template #defaultImage>
+                                        <img class="rounded mr-50"
+                                            src="assets/images/icons/system/configuration/icon_file.svg" height="76"
+                                            width="80" alt="Imagen" />
+                                    </ng-template>
+
+                                    <!-- upload and reset button -->
+                                    <div class="media-body mt-75 ml-1">
+                                        <button type="button" for="file-upload-button"
+                                            style="background:#7a1fa2 !important; border:#7a1fa2 !important;"
+                                            class="btn btn-sm btn-primary mb-75 mr-75"
+                                            (click)="activatingFile(fileInput)" rippleEffect>
+                                            Subir
+                                        </button>
+
+                                        <input #fileInput type="file" multiple name="file-upload" id="file-upload"
+                                            accept=".jpeg,.png,.jpg,.pdf,.doc,.docx,.mp4,.mov,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,video/mp4,video/quicktime"
+                                            hidden (change)="onSaveFileMultiple($event)" />
+
+                                        <button type="button" class="btn btn-sm btn-outline-secondary mb-75"
+                                            (click)="onResetFile()" rippleEffect>
+                                            Reiniciar
+                                        </button>
+                                        <p>Imágenes (JPEG, PNG, JPG), Documentos (PDF, DOC, DOCX) y Videos (MP4, MOV)
+                                            permitido. Tamaño máximo de {{ MAX_SIZE_MB }}MB. Cantidad máxima de {{
+                                            MAX_COUNT_FILE }}.</p>
+                                    </div>
+                                    <!--/ upload and reset button -->
+                                </div>
+                                <!--/ header media -->
+
+                                <div class="col-12 mt-3" style="margin-bottom: 50px !important;">
+                                    <div *ngIf="_progress > 0 && _progress < 100" class="progress-container">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span>Subiendo archivos...</span>
+                                            <span>{{_progress}}%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-striped progress-bar-animated"
+                                                role="progressbar" [style.width]="_progress+'%'"
+                                                [attr.aria-valuenow]="_progress" aria-valuemin="0" aria-valuemax="100">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="_progress === 100" class="alert alert-success mt-2">
+                                        <i [data-feather]="'check'"></i> ¡Subida completada con éxito!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Modal -->
+                    <div *ngIf="selectedFile" class="modal fade show d-block" tabindex="-1"
+                        style="background-color: rgba(0,0,0,0.5)">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Vista previa</h5>
+                                    <button type="button" class="close" aria-label="Close"
+                                        (click)="selectedFile = null">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <iframe [src]="selectedFile | safeUrl" width="100%" height="500px"
+                                        style="border: none;"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button (click)="getContractPdf(contract.id)"
+                            style="color: white; background: #7a1fa2 !important; border:#7a1fa2 !important;"
+                            type="button" class="btn btn-light" rippleEffect>
+                            <span [data-feather]="'printer'" [size]="16"></span>
+
+                            <span *ngIf="!loadingPdf">Imprimir contrato</span>
+
+                            <span *ngIf="loadingPdf">
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                Imprimiendo contrato...
+                            </span>
+                        </button>
+
+                        <button type="submit" class="btn btn-success" rippleEffect [disabled]="loadingSaving">
+                            <span *ngIf="!loadingSaving">Guardar</span>
+                            <span *ngIf="loadingSaving">
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                Guardando...
+                            </span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect>
+                            Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

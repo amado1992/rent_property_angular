@@ -1,0 +1,17 @@
+@import '../@core/scss/angular/libs/datatables.component.scss';
+@import '../@core/scss/base/bootstrap-extended/include';
+@import '../@core/scss/angular/libs/select.component.scss';
+@import '../@core/scss/angular/libs/date-time-picker.component.scss';
+
+.status-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.product-subtext {
+    color: #2ec873;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}

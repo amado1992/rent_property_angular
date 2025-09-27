@@ -1,0 +1,195 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <!-- Product List Start -->
+        <section class="users-list-wrapper">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <img width="24" height="24" src="assets/images/icons/system/menu/icon_product.svg">
+                        <h5 class="mb-0 p-1 font-medium-5 text-danger" style="color: #7a7b7d !important;">Productos</h5>
+                    </div>
+                </div>
+                <div class="col-12 invoice-edit">
+                    <div class="card invoice-preview-card">
+                        <!-- Product Details starts -->
+                        <div class="card-body invoice-padding invoice-product-details">
+                            <form class="source-item">
+                                <div data-repeater-list="group-a">
+                                    <div class="repeater-wrapper" data-repeater-item
+                                         *ngFor="let item of productsComplete; let i = index" @heightIn>
+                                        <div class="row">
+                                            <div class="col-12 d-flex product-details-border position-relative pr-0">
+                                                <div class="row w-100 pr-lg-0 pr-1 py-2">
+                                                    <div class="col-lg-4 col-12 mb-lg-0 mb-2 mt-lg-0 mt-2">
+                                                        <p class="card-text col-title mb-md-50 mb-0">Producto</p>
+                                                        <input type="text"
+                                                               class="form-control"
+                                                               [(ngModel)]="item.description"
+                                                               name="product_id{{ i }}"
+                                                               id="product_id{{ i }}"
+                                                               disabled="true"/>
+                                                    </div>
+                                                    <div class="col-lg-1 col-12 my-lg-0 my-2">
+                                                        <p class="card-text col-title mb-md-2 mb-0">Precio</p>
+                                                        <input type="text"
+                                                               class="form-control"
+                                                               [(ngModel)]="item.price"
+                                                               name="price{{ i }}"
+                                                               id="price{{ i }}"
+                                                               disabled="true"/>
+                                                    </div>
+                                                    <div class="col-lg-1 col-12 my-lg-0 my-2">
+                                                        <p class="card-text col-title mb-md-2 mb-0">Cantidad</p>
+                                                        <input type="number"
+                                                               class="form-control"
+                                                               id="amount_piece{{ i }}"
+                                                               name="amount_piece{{ i }}"
+                                                               [(ngModel)]="item.amount_piece"
+                                                               disabled="true"/>
+                                                    </div>
+                                                    <div class="col-lg-1 col-12 my-lg-0 my-2">
+                                                        <p class="card-text col-title mb-md-2 mb-0">Cantidad Kg</p>
+                                                        <input type="number"
+                                                               class="form-control"
+                                                               id="amount_kilograms{{ i }}"
+                                                               name="amount_kilograms{{ i }}"
+                                                               [(ngModel)]="item.amount_kilograms"
+                                                               disabled="true"/>
+                                                    </div>
+                                                    <div class="col-lg-2 col-12 my-lg-0 my-2">
+                                                        <p class="card-text col-title mb-md-2 mb-0">Cantidad Recibida Pza</p>
+                                                        <input type="number"
+                                                               class="form-control"
+                                                               id="amount_piece_received{{ i }}"
+                                                               name="amount_piece_received{{ i }}"
+                                                               [(ngModel)]="item.amount_piece_received"
+                                                               (blur)="onBlur('amount_piece_received', $event, i)"
+                                                               (change)="onChange('amount_piece_received', $event, i)"/>
+                                                    </div>
+                                                    <div class="col-lg-2 col-12 my-lg-0 my-2">
+                                                        <p class="card-text col-title mb-md-2 mb-0">Cantidad Recibida Kg</p>
+                                                        <input type="number"
+                                                               class="form-control"
+                                                               id="amount_kilograms_received{{ i }}"
+                                                               name="amount_kilograms_received{{ i }}"
+                                                               [(ngModel)]="item.amount_kilograms_received"
+                                                               (blur)="onBlur('amount_kilograms_received', $event, i)"
+                                                               (change)="onChange('amount_kilograms_received', $event, i)"/>
+                                                    </div>
+                                                    <div class="col-lg-9 col-12 my-lg-0 my-2">
+                                                        <input type="text"
+                                                               class="form-control mt-2"
+                                                               id="observations_received{{ i }}"
+                                                               name="observations_received{{ i }}"
+                                                               [(ngModel)]="item.observations_received"
+                                                               placeholder="Observaciones"
+                                                               (change)="onChangeObservation($event, i)"/>
+                                                    </div>
+                                                    <div class="col-lg-2 col-12 my-lg-0 my-2">
+                                                        <input type="number"
+                                                               width="95%"
+                                                               class="form-control mt-2"
+                                                               id="total{{ i }}"
+                                                               name="total{{ i }}"
+                                                               [(ngModel)]="item.total_received"
+                                                               disabled="true"/>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex flex-column align-items-center justify-content-between border-left invoice-product-actions py-50 px-25">
+                                                    <div ngbDropdown class="dropdown" #discountDropdown="ngbDropdown">
+                                                        <button class="cursor-pointer more-options-dropdown mr-0 btn p-0 hide-arrow"
+                                                                id="dropdownMenuButton"
+                                                                role="button"
+                                                                type="button"
+                                                                data-toggle="dropdown"
+                                                                aria-haspopup="true"
+                                                                aria-expanded="false"
+                                                                ngbDropdownToggle>
+                                                            <span [data-feather]="'settings'" [size]="16"
+                                                                  [class]="'mr-50'"></span>
+                                                        </button>
+                                                        <div ngbDropdownMenu
+                                                             class="dropdown-menu dropdown-menu-right item-options-menu p-1"
+                                                             aria-labelledby="dropdownMenuButton">
+                                                            <div class="form-row mt-50">
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="discount{{ i }}" class="form-label">
+                                                                        Descuento
+                                                                    </label>
+                                                                    <input type="number"
+                                                                           class="form-control"
+                                                                           id="discount{{ i }}"
+                                                                           name="discount{{ i }}"
+                                                                           [(ngModel)]="item.discount"
+                                                                           disabled="true"/>
+                                                                </div>
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="discount_applied{{ i }}" class="form-label">
+                                                                        Des. Aplicado
+                                                                    </label>
+                                                                    <input type="number"
+                                                                           class="form-control"
+                                                                           id="discount_applied{{ i }}"
+                                                                           name="discount_applied{{ i }}"
+                                                                           [(ngModel)]="item.discount_applied_received"
+                                                                           disabled="true"/>
+                                                                </div>
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="subtotal{{ i }}" class="form-label">
+                                                                        Subtotal
+                                                                    </label>
+                                                                    <input type="number"
+                                                                           class="form-control"
+                                                                           id="subtotal{{ i }}"
+                                                                           name="subtotal{{ i }}"
+                                                                           [(ngModel)]="item.subtotal_received"
+                                                                           disabled="true"/>
+                                                                </div>
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="vat{{ i }}" class="form-label">
+                                                                        IVA
+                                                                    </label>
+                                                                    <input type="number"
+                                                                           class="form-control"
+                                                                           id="vat{{ i }}"
+                                                                           name="vat{{ i }}"
+                                                                           [(ngModel)]="item.vat"
+                                                                           disabled="true"/>
+                                                                </div>
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="vat_applied{{ i }}" class="form-label">
+                                                                        IVA Aplicado
+                                                                    </label>
+                                                                    <input type="number"
+                                                                           class="form-control"
+                                                                           id="vat_applied{{ i }}"
+                                                                           name="vat_applied{{ i }}"
+                                                                           [(ngModel)]="item.vat_applied_received"
+                                                                           disabled="true"/>
+                                                                </div>
+                                                            </div>
+                                                            <div class="dropdown-divider my-1"></div>
+                                                            <div class="d-flex justify-content-md-end">
+                                                                <button type="button"
+                                                                        class="btn btn-outline-secondary"
+                                                                        (click)="discountDropdown.close()"
+                                                                        rippleEffect>
+                                                                    Cerrar
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- Product Details ends -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

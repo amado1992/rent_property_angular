@@ -1,0 +1,277 @@
+<form [formGroup]="_updateProductForm" (ngSubmit)="onUpdate()" xmlns="http://www.w3.org/1999/html">
+    <div class="modal-header bg-primary">
+        <img class="icon_product" src="assets/images/icons/system/menu/icon_product.svg">
+        <h2 class="modal-title text-white" id="update-product-modal">Editar Producto</h2>
+        <button type="button" class="close" (click)="onClose()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body" tabindex="0" ngbAutofocus>
+        <div class="row">
+            <div class="col-12 form-group">
+                <label for="product_catalogue">Clave SAT</label>
+                <ng-select id="product_catalogue" class="form-control-select" formControlName="product_catalogue"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_catalogue.errors }"
+                    [loading]="_loadingCatalog">
+                    <ng-option value="" disabled selected>Clave SAT</ng-option>
+                    <ng-option *ngFor="let item of _catalogues" [value]="item.id">
+                        {{ item.key_sat + ' - ' + item.description }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.product_catalogue.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_catalogue.errors.required">Clave SAT es requerida</div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="name">Nombre</label>
+                <input type="text" class="form-control" id="name"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.name.errors }" formControlName="name"
+                    placeholder="Nombre" />
+                <div *ngIf="_submitted && controls.name.errors" class="invalid-feedback">
+                    <div *ngIf="controls.name.errors.required"> Nombre es requerido</div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="product_description">Descripción</label>
+                <textarea name="product_description" class="form-control" formControlName="product_description"
+                    placeholder="Descripción"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_description.errors }">
+                </textarea>
+                <div *ngIf="_submitted && controls.product_description.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_description.required">
+                        Descripción es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_provider">Proveedor</label>
+                <ng-select id="product_provider" class="form-control-select" formControlName="product_provider"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_provider.errors }"
+                    [loading]="_loadingProvider">
+                    <ng-option *ngFor="let item of _providers" [value]="item.id">
+                        {{item.reason_social}}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.product_provider.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_provider.errors.required">
+                        Proveedor es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_purchase_price">Precio de Compra</label>
+                <input type="text" class="form-control" id="product_purchase_price"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.product_purchase_price.errors }"
+                    formControlName="product_purchase_price" prefix="$ " mask="separator.2"
+                    (blur)="onBlurPrice('product_purchase_price')">
+                <div *ngIf="_submitted && controls.product_purchase_price.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_purchase_price.errors.required">
+                        Precio de Compra es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_price_level">Nivel de Precio (%)</label>
+                <input type="text" class="form-control" id="product_price_level"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.product_price_level.errors }"
+                    formControlName="product_price_level" mask="separator.2" (blur)="onBlurPriceLevel()"
+                    (keyup)="onChangeTotal('product_price_level')">
+                <div *ngIf="_submitted && controls.product_price_level.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_price_level.errors.required">
+                        Nivel de Precio es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_sale_price">Precio de Venta</label>
+                <input type="text" class="form-control" id="product_sale_price"
+                    [ngClass]="{ 'is-invalid': _submitted && controls.product_sale_price.errors }"
+                    formControlName="product_sale_price" prefix="$ " mask="separator.2"
+                    (blur)="onBlurPrice('product_sale_price')">
+                <div *ngIf="_submitted && controls.product_sale_price.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_sale_price.errors.required">
+                        Precio de Venta es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_unit_measurement">Unidad de Medida</label>
+                <ng-select id="product_unit_measurement" class="form-control-select"
+                    formControlName="product_unit_measurement"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_unit_measurement.errors }">
+                    <ng-option *ngFor="let item of _unit_measurements" [value]="item.id">
+                        {{item.description}}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.product_unit_measurement.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_unit_measurement.errors.required">
+                        Unidad de Medida es requerida
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 form-group">
+                <label for="product_category">Categoría</label>
+                <ng-select id="product_category" class="form-control-select" formControlName="product_category"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.product_category.errors }"
+                    (change)="onChangeCategory($event)">
+                    <ng-option *ngFor="let item of _categories" [value]="item.id">
+                        {{item.name}}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.product_category.errors" class="invalid-feedback">
+                    <div *ngIf="controls.product_category.errors.required">
+                        Categoría es requerida
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <img class="icon_svg" src="assets/images/icons/system/configuration/icon_file.svg">
+                            <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Imágenes</h5>
+                        </div>
+                    </div>
+
+                    <div class="col-12 ml-1 mt-1 mb-1">
+                        <a [href]="product.folder_path" target="_blank" class="folder-link"
+                            title="Abrir carpeta contenedora">
+                            <img width="28" height="28" src="assets/images/icons/system/configuration/icon_folder.svg"
+                                [alt]="'Folder'" />{{
+                            product.folder_name }}
+                        </a>
+                    </div>
+
+                    <!-- header media -->
+                    <div class="media ml-1">
+                        <div *ngIf="anyFiles.length > 0; else defaultImage" class="gallery-container">
+                            <div *ngFor="let item of anyFiles; index as i" class="file-container">
+                                <!-- Documentos (PDF, DOC, DOCX) -->
+                                <div *ngIf="isDocument(item.url_complete)" class="document-preview">
+                                    <div class="document-icon">
+                                        <img *ngIf="isPdfFile(item.url_complete)" width="24" height="24"
+                                            src="assets/images/icons/system/menu/icon_pdf.svg" [alt]="'Pdf ' + i" />
+
+                                        <img *ngIf="isWordFile(item.url_complete)" width="24" height="24"
+                                            src="assets/images/icons/system/configuration/icon_word.svg"
+                                            [alt]="'Word ' + i" />
+                                    </div>
+                                    <div class="document-title">
+                                        {{ item.name }}
+                                    </div>
+                                </div>
+
+                                <!-- Imágenes (JPEG, PNG, JPG) -->
+                                <img *ngIf="isImage(item.url_complete)" (click)="previewFile(item.url_complete)"
+                                    class="rounded gallery-image" [src]="item.url_complete" height="120" width="120"
+                                    [alt]="'Imagen ' + i" />
+
+                                <!-- Videos (MP4, MOV) -->
+                                <video *ngIf="isVideo(item.url_complete)" class="video-preview" height="120" width="120"
+                                    [controls]="controlsVideo" [autoplay]="autoplay" [loop]="loop" [muted]="autoplay"
+                                    playsinline preload="metadata">
+                                    <source [src]="item.url_complete" [type]="item.mime_type">
+                                    Tu navegador no soporta videos HTML5.
+                                </video>
+
+                                <!-- Iconos de Acción (comunes para todos los tipos) -->
+                                <div class="icon-container">
+                                    <img class="download-icon"
+                                        src="assets/images/icons/system/configuration/icon_download2.svg"
+                                        (click)="downloadFile(item.url_complete, item.name)" [alt]="'Descargar ' + i" />
+
+                                    <img class="delete-icon"
+                                        src="assets/images/icons/system/configuration/icon_remove.svg"
+                                        (click)="deleteImage(i, $event)" [alt]="'Eliminar ' + i" />
+
+                                    <input *ngIf="isImage(item.url_complete)" type="checkbox"
+                                        [checked]="item.post_image || false" (change)="setAsPostImage(i, $event)"
+                                        class="post-image-checkbox"
+                                        [title]="item.post_image ? 'Imagen principal' : 'Marcar como imagen principal'">
+                                </div>
+                            </div>
+                        </div>
+                        <ng-template #defaultImage>
+                            <img class="rounded mr-50" src="assets/images/icons/system/configuration/icon_file.svg"
+                                height="76" width="80" alt="Imagen" />
+                        </ng-template>
+
+                        <!-- upload and reset button -->
+                        <div class="media-body mt-75 ml-1">
+                            <button type="button" for="file-upload-button"
+                                style="background:#7a1fa2 !important; border:#7a1fa2 !important;"
+                                class="btn btn-sm btn-primary mb-75 mr-75" (click)="activatingFile(fileInput)"
+                                rippleEffect>
+                                Subir
+                            </button>
+
+                            <input #fileInput type="file" multiple name="file-upload" id="file-upload"
+                                accept=".jpeg,.png,.jpg,.pdf,.doc,.docx,.mp4,.mov,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,video/mp4,video/quicktime"
+                                hidden (change)="onSaveFileMultiple($event)" />
+
+                            <button type="button" class="btn btn-sm btn-outline-secondary mb-75" (click)="onResetFile()"
+                                rippleEffect>
+                                Reiniciar
+                            </button>
+                            <p>Imágenes (JPEG, PNG, JPG) permitida. Tamaño máximo de {{ MAX_SIZE_MB }}MB. Cantidad máxima de {{ MAX_COUNT_FILE }}.</p>
+                        </div>
+                        <!--/ upload and reset button -->
+                    </div>
+                    <!--/ header media -->
+
+                    <div class="col-12 mt-3">
+                        <div *ngIf="_progress > 0 && _progress < 100" class="progress-container">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Subiendo archivos...</span>
+                                <span>{{_progress}}%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"
+                                    [style.width]="_progress+'%'" [attr.aria-valuenow]="_progress" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="_progress === 100" class="alert alert-success mt-2">
+                            <i [data-feather]="'check'"></i> ¡Subida completada con éxito!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Modal -->
+        <div *ngIf="selectedFile" class="modal fade show d-block" tabindex="-1"
+            style="background-color: rgba(0,0,0,0.5)">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Vista previa</h5>
+                        <button type="button" class="close" aria-label="Close" (click)="selectedFile = null">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <iframe [src]="selectedFile | safeUrl" width="100%" height="500px"
+                            style="border: none;"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success" rippleEffect>Guardar</button>
+        <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect> Cancelar</button>
+    </div>
+</form>

@@ -1,0 +1,215 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <!-- Product List Start -->
+        <section class="users-list-wrapper">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <img width="24" height="24" src="assets/images/icons/system/menu/icon_product.svg">
+                        <h5 class="mb-0 p-1 font-medium-5 text-danger" style="color: #7a7b7d !important;">Productos</h5>
+                    </div>
+                    <div class="col-md-6 col-12 d-flex justify-content-start justify-content-md-end">
+                        <div class="d-flex align-items-center justify-content-end pr-1 pb-1 pb-md-0"
+                            *appPermission="_permissions.create">
+                            <button type="button" class="btn btn-danger ml-1" rippleEffect
+                                (click)="onModalNewProductOpen()" style="background:
+                                #7a1fa2 !important;border:#7a1fa2 !important; color: #fff !important;">
+                                <i data-feather="plus" class="d-sm-none d-inline-block mr-0 mr-sm-1"></i>
+                                <span class="d-none d-sm-inline-block">Nuevo Producto</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 invoice-edit">
+                    <div class="card invoice-preview-card">
+                        <!-- Product Details starts -->
+                        <div class="card-body invoice-padding invoice-product-details">
+                            <form class="source-item">
+                                <div data-repeater-list="group-a">
+                                    <div class="repeater-wrapper" data-repeater-item
+                                        *ngFor="let item of productsComplete; let i = index; trackBy: trackItem"
+                                        @heightIn>
+                                        <div class="row">
+                                            <div class="col-12 d-flex product-details-border position-relative pr-0">
+                                                <div class="row w-100 pr-lg-0 pr-1 py-2">
+                                                    <div
+                                                        class="col-12 col-md-5 col-lg-5 col-xl-5 mb-lg-0 mb-2 mt-lg-0 mt-2">
+                                                        <p class="card-text col-title mb-md-50 mb-0">Producto</p>
+                                                        <ng-select id="product_id{{ i }}" class="form-control-select"
+                                                            name="product_id{{ i }}" [(ngModel)]="item.product_id"
+                                                            notFoundText="No se encontro." [loading]="_loadingProduct"
+                                                            (change)="onChangeSelectedProduct($event, i)"
+                                                            (search)="getAllProductsBySearch($event)">
+                                                            <ng-option value="" disabled selected>Producto (Escriba 1 o
+                                                                más caracteres)</ng-option>
+                                                            <ng-option *ngFor="let item of _products" [value]="item.id">
+                                                                {{item.number}} - {{item.description}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                    </div>
+
+                                                    <div class="col-12 col-md-2 col-lg-2 col-xl-2 my-lg-0 my-2">
+                                                        <p class="card-text col-title mb-md-2 mb-0">Cantidad</p>
+                                                        <input type="number" class="form-control"
+                                                            id="amount_piece{{ i }}" name="amount_piece{{ i }}"
+                                                            (blur)="onBlur('amount_piece', $event, i)"
+                                                            (change)="onChange('amount_piece', $event, i)"
+                                                            [(ngModel)]="item.amount_piece" />
+                                                    </div>
+
+                                                    <!--
+                                                    <div class="col-12 col-md-2 col-lg-2 col-xl-2 my-lg-0 my-2">
+                                                        <p class="card-text col-title mb-md-2 mb-0">Cantidad KG</p>
+                                                        <input type="number" class="form-control"
+                                                            id="amount_kilograms{{ i }}" name="amount_kilograms{{ i }}"
+                                                            (blur)="onBlur('amount_kilograms', $event, i)"
+                                                            (change)="onChange('amount_kilograms', $event, i)"
+                                                            [(ngModel)]="item.amount_kilograms" />
+                                                    </div>
+                                                    -->
+
+                                                    <div class="col-12 col-md-2 col-lg-2 col-xl-2 my-lg-0 my-2">
+                                                        <p class="card-text col-title mb-md-2 mb-0">Precio</p>
+                                                        <input type="text" class="form-control" [(ngModel)]="item.price"
+                                                            name="price{{ i }}" id="price{{ i }}"
+                                                            (blur)="onBlur('price', $event, i)"
+                                                            (change)="onChange('price', $event, i)" />
+                                                    </div>
+
+                                                    <div class="col-12 col-md-2 col-lg-2 col-xl-2 my-lg-0 my-2">
+                                                        <p class="card-text col-title mb-md-2 mb-0">Total</p>
+                                                        <input type="number" class="form-control" id="total{{ i }}"
+                                                            name="total{{ i }}" [(ngModel)]="item.total"
+                                                            disabled="true" />
+                                                    </div>
+
+                                                    <div class="col-lg-5 col-12 my-lg-0 my-2">
+                                                        <input type="text" class="form-control mt-2"
+                                                            id="description{{ i }}" name="description{{ i }}"
+                                                            [(ngModel)]="item.description" placeholder="Descripción"
+                                                            (change)="onChangeDescription($event, i)" />
+                                                    </div>
+                                                    <div class="col-lg-4 col-12 my-lg-0 my-2">
+                                                        <ng-select id="provider_id{{ i }}"
+                                                            class="form-control-select mt-2" name="provider_id{{ i }}"
+                                                            [(ngModel)]="item.provider_id"
+                                                            notFoundText="No se encontro." [loading]="_loadingProvider">
+                                                            <ng-option value="" disabled selected>Proveedor (Escriba 1 o
+                                                                más caracteres)</ng-option>
+                                                            <ng-option *ngFor="let item of _providers"
+                                                                [value]="item.id">
+                                                                {{item.reason_social}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                    </div>
+                                                    <div class="col-lg-2 col-12 my-lg-0 my-2">
+                                                        <input type="text" class="form-control mt-2"
+                                                            id="unit_measurement{{ i }}" name="unit_measurement{{ i }}"
+                                                            [(ngModel)]="item.unit_measurement"
+                                                            placeholder="Unidad de Medida" disabled="true" />
+                                                    </div>
+                                                    <div class="col-lg-11 col-12 my-lg-0 my-2">
+                                                        <input type="text" class="form-control mt-2"
+                                                            id="observations{{ i }}" name="observations{{ i }}"
+                                                            [(ngModel)]="item.observations" placeholder="Observaciones"
+                                                            (change)="onChangeObservation($event, i)" />
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="d-flex flex-column align-items-center justify-content-between border-left invoice-product-actions py-50 px-25">
+                                                    <button class="btn p-0 text-danger" (click)="deleteItem(i)">
+                                                        <span [data-feather]="'x'" [size]="18" [class]="'mr-50'"></span>
+                                                    </button>
+                                                    <div ngbDropdown class="dropdown" #discountDropdown="ngbDropdown">
+                                                        <button
+                                                            class="cursor-pointer more-options-dropdown mr-0 btn p-0 hide-arrow"
+                                                            id="dropdownMenuButton" role="button" type="button"
+                                                            data-toggle="dropdown" aria-haspopup="true"
+                                                            aria-expanded="false" ngbDropdownToggle>
+                                                            <span [data-feather]="'settings'" [size]="16"
+                                                                [class]="'mr-50'"></span>
+                                                        </button>
+                                                        <div ngbDropdownMenu
+                                                            class="dropdown-menu dropdown-menu-right item-options-menu p-1"
+                                                            aria-labelledby="dropdownMenuButton">
+                                                            <div class="form-row mt-50">
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="discount{{ i }}" class="form-label">
+                                                                        Descuento
+                                                                    </label>
+                                                                    <input type="number" class="form-control"
+                                                                        id="discount{{ i }}" name="discount{{ i }}"
+                                                                        [(ngModel)]="item.discount"
+                                                                        (blur)="onBlurDiscount($event, i)"
+                                                                        (change)="onChange('discount', $event, i)" />
+                                                                </div>
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="discount_applied{{ i }}"
+                                                                        class="form-label">
+                                                                        Des. Aplicado
+                                                                    </label>
+                                                                    <input type="number" class="form-control"
+                                                                        id="discount_applied{{ i }}"
+                                                                        name="discount_applied{{ i }}"
+                                                                        [(ngModel)]="item.discount_applied"
+                                                                        disabled="true" />
+                                                                </div>
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="subtotal{{ i }}" class="form-label">
+                                                                        Subtotal
+                                                                    </label>
+                                                                    <input type="number" class="form-control"
+                                                                        id="subtotal{{ i }}" name="subtotal{{ i }}"
+                                                                        [(ngModel)]="item.subtotal" disabled="true" />
+                                                                </div>
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="vat{{ i }}" class="form-label">
+                                                                        IVA
+                                                                    </label>
+                                                                    <input type="number" class="form-control"
+                                                                        id="vat{{ i }}" name="vat{{ i }}"
+                                                                        [(ngModel)]="item.vat"
+                                                                        (blur)="onBlurVat($event, i)"
+                                                                        (change)="onChange('vat', $event, i)" />
+                                                                </div>
+                                                                <div class="form-group col-md-6">
+                                                                    <label for="vat_applied{{ i }}" class="form-label">
+                                                                        IVA Aplicado
+                                                                    </label>
+                                                                    <input type="number" class="form-control"
+                                                                        id="vat_applied{{ i }}"
+                                                                        name="vat_applied{{ i }}"
+                                                                        [(ngModel)]="item.vat_applied"
+                                                                        disabled="true" />
+                                                                </div>
+                                                            </div>
+                                                            <div class="dropdown-divider my-1"></div>
+                                                            <div class="d-flex justify-content-md-end">
+                                                                <button type="button" class="btn btn-outline-secondary"
+                                                                    (click)="discountDropdown.close()" rippleEffect>
+                                                                    Cerrar
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row d-flex justify-content-center mt-1">
+                                    <button style="background:
+                                #7a1fa2 !important;border:#7a1fa2 !important; color: #fff !important;" type="button"
+                                        class="btn btn-danger" (click)="onAddItem()" rippleEffect>
+                                        Adicionar Producto
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- Product Details ends -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

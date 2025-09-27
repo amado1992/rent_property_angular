@@ -1,0 +1,283 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <form [formGroup]="_addNewPurchaseForm" (ngSubmit)="onCreate()">
+            <section class="invoice-preview-wrapper">
+                <div class="row invoice-preview">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <img width="24" height="24" src="assets/images/icons/system/menu/icon_purchase.svg">
+                                    <h5 class="mb-0 p-1 font-medium-5 text-danger" style="color: #7a7b7d !important;">
+                                        Nueva Compra</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="date">Fecha</label>
+                                        <input type="date" class="form-control" id="date" formControlName="date"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.date.errors }"
+                                            placeholder="Fecha">
+                                        <div *ngIf="_submitted && controls.date.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.date.errors.required">
+                                                Fecha es requerida
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="payment_way">Forma de Pago</label>
+                                        <ng-select id="payment_way" class="form-control-select"
+                                            formControlName="payment_way"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.payment_way.errors }">
+                                            <ng-option value="" disabled selected>Forma de Pago</ng-option>
+                                            <ng-option *ngFor="let item of _payment_ways" [value]="item.id">
+                                                {{item.name}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="_submitted && controls.payment_way.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.payment_way.errors.required">
+                                                Forma de Pago es requerida
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group {{ !_payment_format_show ? 'hidden' : '' }}">
+                                        <label for="payment_format">Formato de Pago</label>
+                                        <ng-select id="payment_format" class="form-control-select"
+                                            formControlName="payment_format"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.payment_format.errors }">
+                                            <ng-option value="" disabled selected>Formato de Pago</ng-option>
+                                            <ng-option *ngFor="let item of _payment_formats" [value]="item.id">
+                                                {{item.description}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="_submitted && controls.payment_format.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="controls.payment_format.errors.required">
+                                                Formato de Pago es requerido
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group {{ _payment_format_show ? 'hidden' : '' }}">
+                                        <label for="payment_date">Fecha de Pago</label>
+                                        <input type="date" class="form-control" id="payment_date"
+                                            formControlName="payment_date"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.payment_date.errors }"
+                                            placeholder="Fecha de Pago">
+                                        <div *ngIf="_submitted && controls.payment_date.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="controls.payment_date.errors.required">
+                                                Fecha de Pago es requerida
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-sm-4 form-group">
+                                        <label for="branch_office">Sucursal</label>
+                                        <ng-select id="branch_office" class="form-control-select"
+                                            formControlName="branch_office"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.branch_office.errors }">
+                                            <ng-option value="" disabled selected>Sucursal</ng-option>
+                                            <ng-option *ngFor="let item of _branch_offices" [value]="item.id">
+                                                {{item.name}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="_submitted && controls.branch_office.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="controls.branch_office.errors.required">
+                                                Sucursal es requerida
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="ticket_type">Tipo de Entrada</label>
+                                        <ng-select id="ticket_type" class="form-control-select"
+                                            formControlName="ticket_type"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.ticket_type.errors }">
+                                            <ng-option value="" disabled selected>Tipo de Entrada</ng-option>
+                                            <ng-option *ngFor="let item of _ticket_types" [value]="item.id">
+                                                {{item.name}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="_submitted && controls.ticket_type.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.ticket_type.errors.required">
+                                                Tipo de Entrada es requerido
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="currency">Moneda</label>
+                                        <ng-select id="currency" class="form-control-select" formControlName="currency"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.currency.errors }">
+                                            <ng-option value="" disabled selected>Moneda</ng-option>
+                                            <ng-option *ngFor="let item of _currencies" [value]="item.id">
+                                                {{item.name}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="_submitted && controls.currency.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.currency.errors.required">
+                                                Moneda es requerida
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <img width="24" height="24" src="assets/images/icons/system/menu/icon_provider2.svg">
+                                    <h5 class="mb-0 p-1 font-medium-5 text-danger" style="color: #7a7b7d !important;">
+                                        Proveedor</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="provider">Proveedor</label>
+                                        <ng-select id="provider" class="form-control-select" formControlName="provider"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.provider.errors }"
+                                            [loading]="_loadingProvider">
+                                            <ng-option value="" disabled selected>Proveedor</ng-option>
+                                            <ng-option *ngFor="let item of _providers" [value]="item.id">
+                                                {{item.reason_social}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="_submitted && controls.provider.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.provider.errors.required">
+                                                Proveedor es requerido
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="rfc">RFC</label>
+                                        <input type="text" class="form-control" id="rfc" formControlName="rfc"
+                                            placeholder="RFC" readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="email">Correo</label>
+                                        <input type="text" class="form-control" id="email" formControlName="email"
+                                            placeholder="Correo" readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="cellphone">Celular</label>
+                                        <div class="input-group input-group-merge">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" id="area-cellphone">
+                                                    + {{_area}}
+                                                </span>
+                                            </div>
+                                            <input type="text" class="form-control" id="cellphone" mask="00 0000 0000"
+                                                formControlName="cellphone" placeholder="Celular" readonly="true" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <app-purchase-product-item [products]="_products" [totals]="_totals">
+                        </app-purchase-product-item>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <img width="24" height="24"
+                                        src="assets/images/icons/system/menu/icon_trade_agreement.svg">
+                                    <h5 class="mb-0 p-1 font-medium-5 text-danger" style="color: #7a7b7d !important;">
+                                        Acuerdos Comerciales</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 form-group">
+                                        <div class="col-12 form-group">
+                                            <label for="user_employee">Trabajador</label>
+                                            <ng-select id="user_employee" class="form-control-select"
+                                                formControlName="user_employee"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.user_employee.errors }"
+                                                [loading]="_loadingUser">
+                                                <ng-option value="" disabled selected>Trabajador</ng-option>
+                                                <ng-option *ngFor="let item of _users" [value]="item.id">
+                                                    {{ item.name + ' ' + item.last_name }}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.user_employee.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.user_employee.errors.required">
+                                                    Trabajador es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 form-group">
+                                            <label for="user_authorize">Autoriza</label>
+                                            <input type="text" class="form-control" id="user_authorize"
+                                                formControlName="user_authorize"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.user_authorize.errors }"
+                                                placeholder="Autoriza" />
+                                            <div *ngIf="_submitted && controls.user_authorize.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.user_authorize.errors.required">
+                                                    Autoriza es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-8 form-group">
+                                        <div class="col-12 form-group">
+                                            <label for="observations">Observaciones</label>
+                                            <textarea class="form-control" id="observations" rows="4"
+                                                [ngClass]="{ 'is-invalid': _submitted && controls.observations.errors }"
+                                                formControlName="observations">
+                                            </textarea>
+                                            <div *ngIf="_submitted && controls.observations.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.observations.errors.required">
+                                                    Observaciones es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-9 col-md-8"></div>
+                    <div class="col-xl-3 col-md-4 col-12 invoice-actions mt-md-0 mt-2">
+                        <div class="card">
+                            <div style="background:
+                                #7a1fa2 !important;" class="card-header bg-danger rounded-top p-0">
+                                <div style="background:
+                                #7a1fa2 !important;" class="card p-1 w-100 bg-danger m-0">
+                                    <h3 class="d-flex justify-content-center text-white m-0">-</h3>
+                                </div>
+                            </div>
+                            <div class="card-body p-1 m-1 ">
+                                <div class="row d-flex justify-content-between">
+                                    <h5>Descuento</h5>
+                                    <h4> $ {{ this._totals[0]['_discountApplied'] | mask:'separator.2':',' }}</h4>
+                                </div>
+                                <div class="row d-flex justify-content-between">
+                                    <h5>Subtotal</h5>
+                                    <h4> $ {{ this._totals[0]['_subTotal'] | mask:'separator.2':',' }} </h4>
+                                </div>
+                                <div class="row d-flex justify-content-between">
+                                    <h5>IVA Aplicado</h5>
+                                    <h4> $ {{ this._totals[0]['_vatApplied'] | mask:'separator.2':',' }} </h4>
+                                </div>
+                                <div class="row d-flex justify-content-between">
+                                    <h5>Total a Pagar</h5>
+                                    <h4> $ {{ this._totals[0]['_total'] | mask:'separator.2':',' }} </h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-success btn-block mb-75" rippleEffect>
+                            Guardar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-block mb-75" (click)="onClose()"
+                            rippleEffect>
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </div>
+</div>

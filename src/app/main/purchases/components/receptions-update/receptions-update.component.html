@@ -1,0 +1,237 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <form [formGroup]="_updateReceptionForm" (ngSubmit)="onUpdate()">
+            <section class="invoice-preview-wrapper">
+                <div class="row invoice-preview">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <img width="24" height="24"
+                                        src="assets/images/icons/system/menu/icon_reception.svg">
+                                    <h5 class="mb-0 p-1 font-medium-5 text-danger" style="color: #7a7b7d !important;">
+                                        Editar Recepción</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="date">Fecha</label>
+                                        <input type="date" class="form-control" id="date" formControlName="date"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.date.errors }"
+                                            placeholder="Fecha">
+                                        <div *ngIf="_submitted && controls.date.errors" class="invalid-feedback">
+                                            <div *ngIf="controls.date.errors.required">
+                                                Fecha es requerida
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="document_number">No Documento</label>
+                                        <input type="text" class="form-control" id="document_number"
+                                            formControlName="document_number"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.document_number.errors }"
+                                            placeholder="No Documento">
+                                        <div *ngIf="_submitted && controls.document_number.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="controls.document_number.errors.required">
+                                                No Documento es requerido
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="delivery_method">Método de Entrega</label>
+                                        <ng-select id="delivery_method" class="form-control-select"
+                                            formControlName="delivery_method"
+                                            [ngClass]="{ 'is-invalid error': _submitted && controls.delivery_method.errors }">
+                                            <ng-option value="" disabled selected>Método de Entrega</ng-option>
+                                            <ng-option *ngFor="let item of _delivery_methods" [value]="item.id">
+                                                {{item.name}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="_submitted && controls.delivery_method.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="controls.delivery_method.errors.required">
+                                                Método de Entrega es requerido
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <img width="24" height="24" src="assets/images/icons/system/menu/icon_purchase.svg">
+                                    <h5 class="mb-0 p-1 font-medium-5 text-danger" style="color: #7a7b7d !important;">
+                                        Datos de la Compra</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="purchase_date">Fecha</label>
+                                        <input type="text" class="form-control" id="purchase_date"
+                                            formControlName="purchase_date" readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="payment_way">Forma de Pago</label>
+                                        <input type="text" class="form-control" id="payment_way"
+                                            formControlName="payment_way" readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group {{ !_payment_format_show ? 'hidden' : '' }}">
+                                        <label for="payment_format">Formato de Pago</label>
+                                        <input type="text" class="form-control" id="payment_format"
+                                            formControlName="payment_format" readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group {{ _payment_format_show ? 'hidden' : '' }}">
+                                        <label for="payment_date">Fecha de Pago</label>
+                                        <input type="text" class="form-control" id="payment_date"
+                                            formControlName="payment_date" readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-sm-4 form-group">
+                                        <label for="branch_office">Sucursal</label>
+                                        <input type="text" class="form-control" id="branch_office"
+                                            formControlName="branch_office" readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="ticket_type">Tipo de Entrada</label>
+                                        <input type="text" class="form-control" id="ticket_type"
+                                            formControlName="ticket_type" readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="currency">Moneda</label>
+                                        <input type="text" class="form-control" id="currency" formControlName="currency"
+                                            readonly="true" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <img width="24" height="24"
+                                        src="assets/images/icons/system/menu/icon_provider2.svg">
+                                    <h5 class="mb-0 p-1 font-medium-5 text-danger" style="color: #7a7b7d !important;">
+                                        Proveedor</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="provider">Proveedor</label>
+                                        <input type="text" class="form-control" id="provider" formControlName="provider"
+                                            readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="rfc">RFC</label>
+                                        <input type="text" class="form-control" id="rfc" formControlName="rfc"
+                                            readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="email">Correo</label>
+                                        <input type="text" class="form-control" id="email" formControlName="email"
+                                            readonly="true" />
+                                    </div>
+                                    <div class="col-12 col-md-4 form-group">
+                                        <label for="cellphone">Celular</label>
+                                        <div class="input-group input-group-merge">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" id="area-cellphone">
+                                                    + {{_area}}
+                                                </span>
+                                            </div>
+                                            <input type="text" class="form-control" id="cellphone" mask="00 0000 0000"
+                                                formControlName="cellphone" placeholder="Celular" readonly="true" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <app-reception-product-item [products]="_products" [totals]="_totals">
+                        </app-reception-product-item>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <img width="24" height="24"
+                                        src="assets/images/icons/system/menu/icon_trade_agreement.svg">
+                                    <h5 class="mb-0 p-1 font-medium-5 text-danger" style="color: #7a7b7d !important;">
+                                        Acuerdos Comerciales</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 form-group">
+                                        <div class="col-12 form-group">
+                                            <label for="user_employee">Trabajador</label>
+                                            <input type="text" class="form-control" id="user_employee"
+                                                formControlName="user_employee" readonly="true" />
+                                        </div>
+                                        <div class="col-12 form-group">
+                                            <label for="user_authorize">Autoriza</label>
+                                            <input type="text" class="form-control" id="user_authorize"
+                                                formControlName="user_authorize" readonly="true" />
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-8 form-group">
+                                        <div class="col-12 form-group">
+                                            <label for="observations">Observaciones</label>
+                                            <textarea class="form-control" id="observations" rows="4"
+                                                [ngClass]="{ 'is-invalid': _submitted && controls.observations.errors }"
+                                                formControlName="observations">
+                                            </textarea>
+                                            <div *ngIf="_submitted && controls.observations.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.observations.errors.required">
+                                                    Observaciones es requerido
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-9 col-md-8 "></div>
+                    <div class="col-xl-3 col-md-4 col-12 invoice-actions mt-md-0 mt-2">
+                        <div class="card">
+                            <div class="card-header bg-danger rounded-top p-0" style="background:
+                                #7a1fa2 !important;">
+                                <div class="card p-1 w-100 bg-danger m-0" style="background:
+                                #7a1fa2 !important;">
+                                    <h3 class="d-flex justify-content-center text-white m-0">
+                                        {{reception.purchase.number}}</h3>
+                                </div>
+                            </div>
+                            <div class="card-body p-1 m-1 ">
+                                <div class="row d-flex justify-content-between">
+                                    <h5> Descuento </h5>
+                                    <h4> $ {{ this._totals[0]['_discountApplied'] | mask:'separator.2':',' }}</h4>
+                                </div>
+                                <div class="row d-flex justify-content-between">
+                                    <h5> Subtotal </h5>
+                                    <h4> $ {{ this._totals[0]['_subTotal'] | mask:'separator.2':',' }} </h4>
+                                </div>
+                                <div class="row d-flex justify-content-between">
+                                    <h5> IVA Aplicado </h5>
+                                    <h4> $ {{ this._totals[0]['_vatApplied'] | mask:'separator.2':',' }} </h4>
+                                </div>
+                                <div class="row d-flex justify-content-between">
+                                    <h5> Total a Pagar </h5>
+                                    <h4> $ {{ this._totals[0]['_total'] | mask:'separator.2':',' }} </h4>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-success btn-block mb-75" rippleEffect>
+                            Guardar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-block mb-75" (click)="onClose()"
+                            rippleEffect>
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </div>
+</div>

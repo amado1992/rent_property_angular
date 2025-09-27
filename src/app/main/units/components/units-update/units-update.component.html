@@ -1,0 +1,119 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <form [formGroup]="_updateUnitForm" (ngSubmit)="onUpdate()">
+            <section class="invoice-preview-wrapper">
+                <div class="row invoice-preview">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <img class="icon_invoice"
+                                        src="assets/images/icons/system/menu/icon_propiedades.svg">
+                                    <h5 class="mb-0 font-medium-5" style="color: #7a7b7d;">Editar
+                                        unidad</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="row">
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="name">Nombre</label>
+                                            <input type="text" class="form-control" id="name"
+                                                [ngClass]="{ 'is-invalid': _submitted && controls.name.errors }"
+                                                formControlName="name" placeholder="Nombre" />
+                                            <div *ngIf="_submitted && controls.name.errors" class="invalid-feedback">
+                                                <div *ngIf="controls.name.errors.required">
+                                                    Nombre
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="address">Dirección</label>
+                                            <input type="text" class="form-control" id="address"
+                                                [ngClass]="{ 'is-invalid': _submitted && controls.address.errors }"
+                                                formControlName="address" placeholder="Dirección" />
+                                            <div *ngIf="_submitted && controls.address.errors" class="invalid-feedback">
+                                                <div *ngIf="controls.address.errors.required"> Dirección es
+                                                    requerida</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="description">Descripción</label>
+                                            <input type="text" class="form-control" id="description"
+                                                [ngClass]="{ 'is-invalid': _submitted && controls.description.errors }"
+                                                formControlName="description" placeholder="Descripción" />
+                                            <div *ngIf="_submitted && controls.description.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.description.errors.required">
+                                                    Descripción es requerida
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="properties_id">Propiedad</label>
+                                            <ng-select id="properties_id" class="form-control-select"
+                                                formControlName="properties_id"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.properties_id.errors }"
+                                                (search)="getAllPropertiesBySearch($event)" [readonly]="false">
+                                                <ng-option value="" disabled selected>Propiedad</ng-option>
+                                                <ng-option *ngFor="let item of properties" [value]="item.id">
+                                                    {{item.name}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.properties_id.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.properties_id.errors.required">
+                                                    Propiedad es requerida
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="types_units_id">Tipo de unidad</label>
+                                            <ng-select id="types_units_id" class="form-control-select"
+                                                formControlName="types_units_id"
+                                                [ngClass]="{ 'is-invalid error': _submitted && controls.types_units_id.errors }"
+                                                (search)="getAllTypesUnitBySearch($event)" [readonly]="false">
+                                                <ng-option value="" disabled selected>Tipo de unidad</ng-option>
+                                                <ng-option *ngFor="let item of typesUnit" [value]="item.id">
+                                                    {{item.name}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="_submitted && controls.types_units_id.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="controls.types_units_id.errors.required">
+                                                    Tipo de unidad es requerida
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-4 form-group">
+                                            <label for="area">Área</label>
+                                            <input type="number" class="form-control" id="area"
+                                                [ngClass]="{ 'is-invalid': _submitted && controls.area.errors }"
+                                                formControlName="area" placeholder="Área" />
+                                            <div *ngIf="_submitted && controls.area.errors" class="invalid-feedback">
+                                                <div *ngIf="controls.area.errors.required">
+                                                    Área
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-success" rippleEffect> Guardar</button>
+                                        <button type="button" class="btn btn-secondary" (click)="onClose()"
+                                            rippleEffect>
+                                            Cancelar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </div>
+</div>

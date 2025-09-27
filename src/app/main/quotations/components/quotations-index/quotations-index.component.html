@@ -1,0 +1,259 @@
+<div class="content-wrapper">
+    <div class="content-body">
+        <!-- Quotation List Start -->
+        <section class="users-list-wrapper">
+            <!-- Quotations Filter Start -->
+            <div class="card">
+                <form [formGroup]="_filterForm" (ngSubmit)="onFilterAll()">
+                    <h5 class="card-header">
+                        <div class="d-flex align-items-center">Filtro de Búsqueda</div>
+                        <div class="d-flex align-items-center heading-elements">
+                            <a (click)="onCollapse()"
+                               data-action="collapse"
+                               tooltipClass="fadeInAnimation"
+                               placement="top"
+                               ngbTooltip="{{(_collapseStatus ? 'Mostrar' : 'Cerrar')}}"
+                               [ngClass]="{ rotate: _collapseStatus }"
+                               [attr.aria-expanded]="_collapseStatus">
+                                <i class="feather icon-chevron-up d-sm-block d-none font-medium-2 mr-1"></i>
+                            </a>
+                            <a (click)="onFilterAll()"
+                               tooltipClass="fadeInAnimation"
+                               placement="top"
+                               ngbTooltip="Filtrar">
+                                <i data-feather="search"
+                                   class="cursor-pointer d-sm-block d-none font-medium-2 mr-1"></i>
+                            </a>
+                            <a (click)="onClean()"
+                               tooltipClass="fadeInAnimation"
+                               placement="top"
+                               ngbTooltip="Limpiar">
+                                <i data-feather="droplet"
+                                   class="cursor-pointer d-sm-block d-none font-medium-2 mr-1"></i>
+                            </a>
+                            <a (click)="onExportExcel()"
+                               tooltipClass="fadeInAnimation"
+                               placement="top"
+                               ngbTooltip="Exportar Excel">
+                                <i data-feather="file"
+                                   class="cursor-pointer d-sm-block d-none font-medium-2"></i>
+                            </a>
+                        </div>
+                    </h5>
+                    <div class="card-body" [ngbCollapse]="_collapseStatus">
+                        <div class="users-list-filter">
+                            <div class="row">
+                                <div class="col-12 col-md-3">
+                                    <fieldset class="form-group">
+                                        <input type="text"
+                                               class="form-control"
+                                               id="number"
+                                               formControlName="number"
+                                               placeholder="Número"/>
+                                    </fieldset>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <fieldset class="form-group">
+                                        <input type="text"
+                                               class="form-control"
+                                               id="customer_reason_social"
+                                               formControlName="customer_reason_social"
+                                               placeholder="Cliente"/>
+                                    </fieldset>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <fieldset class="form-group">
+                                        <ng-select id="status" formControlName="status">
+                                            <ng-option value="" disabled selected>Estado</ng-option>
+                                            <ng-option *ngFor="let item of _quotation_status"
+                                                       [value]="item.id">{{item.name}}</ng-option>
+                                        </ng-select>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <button type="submit" class="hidden"></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- Quotations Filter End -->
+            <div class="card">
+                <div class="row">
+                    <div class="col-md-6 col-12">
+                        <div class="d-flex justify-content-between align-items-center m-1">
+                            <label class="d-flex align-items-center">Mostrar
+                                <select class="form-control mx-25"
+                                        [(ngModel)]="_pageModel.limit"
+                                        (ngModelChange)="onChangeLimit($event)">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                entradas
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12 d-flex justify-content-start justify-content-md-end">
+                        <div class="d-flex align-items-center"
+                             [ngClass]="this._permissions_values.create ? 'ml-1 ml-md-0' : 'pr-1 pb-1 pb-md-0'">
+                            <form [formGroup]="_filterSearch">
+                                <input type="text"
+                                       class="form-control ml-25"
+                                       formControlName="search"
+                                       spellcheck="false"
+                                       placeholder="Buscar"
+                                       (keyup)="onSearchFilter()"/>
+                            </form>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-end pr-1 pb-1 pb-md-0"
+                             *appPermission="_permissions.create">
+                            <button type="button" class="btn btn-danger ml-1" rippleEffect
+                                    [routerLink]="['/quotations/new']">
+                                <i data-feather="plus" class="d-sm-none d-inline-block mr-0 mr-sm-1"></i>
+                                <span class="d-none d-sm-inline-block">Nueva Cotización</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <ngx-datatable
+                        class="bootstrap core-bootstrap"
+                        [rows]="rows"
+                        [columnMode]="ColumnMode.force"
+                        [headerHeight]="50"
+                        [footerHeight]="50"
+                        [rowHeight]="'auto'"
+                        [rowClass]="getRowClass"
+                        [scrollbarH]="true"
+                        [externalPaging]="true"
+                        [externalSorting]="true"
+                        [loadingIndicator]="true"
+                        [count]="_pageModel.count"
+                        [offset]="_pageModel.offset"
+                        [limit]="_pageModel.limit"
+                        [sortType]="SortType.single"
+                        (page)="onPageCallback($event)"
+                        (sort)="onSortCallback($event)">
+                    <ngx-datatable-column name="Número" prop="number" [width]="20">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Fecha Creación" prop="creation_date" [width]="40">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Fecha Vencimiento" prop="expiration_date" [width]="45">
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Cliente" prop="customer_reason_social" [width]="200">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="d-flex align-items-center">
+                                <div class="cell-line-height">
+                                    <a routerLink="/apps/user/user-view/{{ row.customer.id }}"
+                                       class="font-medium-1 d-block">
+                                        <span class="font-weight-bold">{{ row.customer.reason_social }}</span>
+                                    </a>
+                                    <span class="text-muted font-small-2"> {{ row.customer.email }}</span>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Sucursal" prop="branch_office_name" [width]="60">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="d-flex align-items-center">
+                                {{ row.branch_office.name }}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Estado" prop="status" [width]="25">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="d-flex align-items-center" *ngFor="let status of _quotation_status">
+                                {{ (status.id === row.status) ? status.name : ''}}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Total" prop="total" [width]="40" [sortable]="false">
+                        <ng-template let-row="row" let-name="value" ngx-datatable-cell-template>
+                            <div class="align-items-center">
+                                $ {{ row.total | mask:'separator.2':',' }}
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Acciones" [width]="55" [sortable]="false">
+                        <ng-template ngx-datatable-cell-template let-row="row">
+                            <div ngbDropdown container="body">
+                                <ng-container *ngIf="row.status == 'BORRADOR'">
+                                    <a (click)="onUpdateQuotation($event, row)"
+                                       class="text-primary"
+                                       tooltipClass="fadeInAnimation"
+                                       placement="left-bottom"
+                                       ngbTooltip="Editar"
+                                       *appPermission="_permissions.update">
+                                        <span [data-feather]="'edit'" [size]="16" [class]="'mr-50'"></span>
+                                    </a>
+                                    <a (click)="onDestroy(row)"
+                                       class="text-danger"
+                                       tooltipClass="fadeInAnimation"
+                                       placement="left-bottom"
+                                       ngbTooltip="Eliminar"
+                                       *appPermission="_permissions.destroy">
+                                        <span [data-feather]="'trash-2'" [size]="16" [class]="'mr-50'"></span>
+                                    </a>
+                                    <ng-container *ngIf="row.products.length > 0">
+                                        <a (click)="onSendToPurchase(row)"
+                                           class="text-warning"
+                                           tooltipClass="fadeInAnimation"
+                                           placement="left-bottom"
+                                           ngbTooltip="Enviar a Compra"
+                                           *appPermission="_permissions.create">
+                                            <span [data-feather]="'shopping-cart'" [size]="16" [class]="'mr-50'"></span>
+                                        </a>
+                                    </ng-container>
+                                    <ng-container *ngIf="row.products.length > 0">
+                                        <a (click)="onSendToInvoice(row)"
+                                           class="text-warning"
+                                           tooltipClass="fadeInAnimation"
+                                           placement="left-bottom"
+                                           ngbTooltip="Enviar a Facturación"
+                                           *appPermission="_permissions.create">
+                                            <span [data-feather]="'file-text'" [size]="16" [class]="'mr-50'"></span>
+                                        </a>
+                                    </ng-container>
+                                    <ng-container *ngIf="row.products.length > 0">
+                                        <a (click)="onSendToInvoiceForStamp(row)"
+                                           class="text-success"
+                                           tooltipClass="fadeInAnimation"
+                                           placement="left-bottom"
+                                           ngbTooltip="Enviar a Facturación y Timbrar"
+                                           *appPermission="_permissions.create">
+                                            <span [data-feather]="'check'" [size]="16" [class]="'mr-50'"></span>
+                                        </a>
+                                    </ng-container>
+                                </ng-container>
+                                <a (click)="onGetFile(row)"
+                                   class="text-success"
+                                   tooltipClass="fadeInAnimation"
+                                   placement="left-bottom"
+                                   ngbTooltip="Descargar PDF"
+                                   *appPermission="_permissions.read">
+                                    <span [data-feather]="'printer'" [size]="16" [class]="'mr-50'"></span>
+                                </a>
+                                <a (click)="onGetFileWithOtherFormat(row)"
+                                   class="text-success"
+                                   tooltipClass="fadeInAnimation"
+                                   placement="left-bottom"
+                                   ngbTooltip="Descargar Otro Formato PDF"
+                                   *appPermission="_permissions.read">
+                                    <span [data-feather]="'printer'" [size]="16" [class]="'mr-50'"></span>
+                                </a>
+                                <a (click)="onSendToEmail(row)"
+                                   class="text-info"
+                                   tooltipClass="fadeInAnimation"
+                                   placement="left-bottom"
+                                   ngbTooltip="Enviar por Correo">
+                                    <span [data-feather]="'send'" [size]="16" [class]="'mr-50'"></span>
+                                </a>
+                            </div>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+            </div>
+        </section>
+        <!-- Quotation List End -->
+    </div>
+</div>

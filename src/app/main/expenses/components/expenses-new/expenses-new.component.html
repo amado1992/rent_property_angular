@@ -1,0 +1,172 @@
+<form [formGroup]="_addNewExpenseForm" (ngSubmit)="onCreate()" xmlns="http://www.w3.org/1999/html">
+    <div class="modal-header bg-primary" style="background: #642185 !important;">
+        <img class="icon_title_modal" src="assets/images/icons/system/menu/icon_facturas_white.svg">
+        <h2 class="modal-title text-white" id="new-payment-modal">Nuevo gasto</h2>
+        <button type="button" class="close" (click)="onClose()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body" tabindex="0" ngbAutofocus>
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="amount_money">Precio*</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">$</span>
+                    </div>
+                    <input [attr.min]="0.01" (change)="onChangeAmountMoney($event)" type="number" class="form-control"
+                        id="amount_money" [ngClass]="{ 'is-invalid': _submitted && controls.amount_money.errors }"
+                        formControlName="amount_money" placeholder="Precio" />
+                </div>
+                <div *ngIf="_submitted && controls.amount_money.errors" class="invalid-feedback">
+                    <div *ngIf="controls.amount_money.errors.required">
+                        Precio es requerido
+                    </div>
+                </div>
+            </div>
+
+            <!--<div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="operation_type_id">Tipo de operación*</label>
+                <ng-select placeholder="Tipo de operación" id="operation_type_id" class="form-control-select"
+                    formControlName="operation_type_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.operation_type_id.errors }"
+                    [readonly]="false">
+                    <ng-option *ngFor="let item of operationType" [value]="item.id">
+                        {{item.name}}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.operation_type_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.operation_type_id.errors.required">
+                        Tipo de operación es requerida
+                    </div>
+                </div>
+            </div>-->
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="products_id">Servicio*</label>
+                <ng-select (change)="onChangeService($event)" placeholder="Servicio" id="products_id" class="form-control-select"
+                    formControlName="products_id" [loading]="_loadingProduct"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.products_id.errors }"
+                    (search)="getAllProductsBySearch($event)" [readonly]="false">
+                    <ng-option *ngFor="let item of _products" [value]="item.id">
+                        {{item.number}} - {{item.name}}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.products_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.products_id.errors.required">
+                        Servicio es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="contractId == 0" class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="contracts_id">Contrato de renta (Opcional)</label>
+                <ng-select placeholder="Contrato de renta" id="contracts_id" class="form-control-select"
+                    formControlName="contracts_id" [loading]="_loadingContract"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.contracts_id.errors }"
+                    (search)="getAllContractsBySearch($event)" (change)="onChangeContract($event)" [readonly]="false">
+                    <ng-option *ngFor="let item of contracts" [value]="item.id">
+                        {{ item.folio }} - {{ item.customer?.reason_social }} - {{ item.property?.name }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.contracts_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.contracts_id.errors.required">
+                        Contrato de renta es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="contractId > 0" class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="contract_name">Contrato <span *ngIf="_loadingContract">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    </span>
+                </label>
+
+                <input disabled="true" type="text" class="form-control" id="contract_name"
+                    formControlName="contract_name">
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="branch_offices_id">Sucursal (Opcional)</label>
+                <ng-select placeholder="Sucursal" id="branch_offices_id" class="form-control-select"
+                    formControlName="branch_offices_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.branch_offices_id.errors }"
+                    [loading]="_loadingBranchOffices" (change)="onChangeBranchOffices($event)">
+                    <ng-option *ngFor="let item of _branchsOffices" [value]="item.id">
+                        {{ item.number + "-" + item.name }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.branch_offices_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.branch_offices_id.errors.required">
+                        Sucursal es requerida
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="providers_id">Proveedor (Opcional)</label>
+                <ng-select placeholder="Proveedor" id="providers_id" class="form-control-select"
+                    formControlName="providers_id"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.providers_id.errors }"
+                    [loading]="_loadingBranchOffices" (change)="onChangeBranchOffices($event)">
+                    <ng-option *ngFor="let item of providers" [value]="item.id">
+                        {{ item.reason_social }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.providers_id.errors" class="invalid-feedback">
+                    <div *ngIf="controls.providers_id.errors.required">
+                        Proveedor es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 form-group">
+                <label for="observation">Observación (Opcional)</label>
+                <textarea name="observation" class="form-control" formControlName="observation"
+                    placeholder="Observación">
+                </textarea>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="percent">Porciento de utilidad</label>
+                <ng-select placeholder="Porciento de utilidad" id="percent" class="form-control-select"
+                    formControlName="percent" [ngClass]="{ 'is-invalid error': _submitted && controls.percent.errors }">
+                    <ng-option *ngFor="let item of percentages" [value]="item.id">
+                        {{item.name}}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.percent.errors" class="invalid-feedback">
+                    <div *ngIf="controls.percent.errors.required">
+                        Porciento de utilidad es requerido
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 form-group">
+                <label for="isProjection">Proyección</label>
+                <ng-select id="isProjection" class="form-control-select" formControlName="isProjection"
+                    [ngClass]="{ 'is-invalid error': _submitted && controls.isProjection.errors }"
+                    placeholder="Proyección">
+                    <ng-option *ngFor="let item of yesOrNot" [value]="item.id">
+                        {{ item.name }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="_submitted && controls.isProjection.errors" class="invalid-feedback">
+                    <div *ngIf="controls.isProjection.errors.required">
+                        Proyección es requerido
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success" rippleEffect [disabled]="loadingSaving">
+            <span *ngIf="!loadingSaving">Guardar</span>
+            <span *ngIf="loadingSaving">
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                Guardando...
+            </span>
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="onClose()" rippleEffect> Cancelar</button>
+    </div>
+</form>
